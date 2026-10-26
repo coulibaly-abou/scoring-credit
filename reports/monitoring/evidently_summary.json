@@ -1,0 +1,85 @@
+{
+  "n_reference": 307507,
+  "n_current": 48744,
+  "metrics": [
+    {
+      "metric": "DriftedColumnsCount(drift_share=0.5)",
+      "value": {
+        "count": 1.0,
+        "share": 0.05555555555555555
+      }
+    },
+    {
+      "metric": "ValueDrift(column=EXT_SOURCE_3,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.06181210493202738
+    },
+    {
+      "metric": "ValueDrift(column=EXT_SOURCE_2,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.04956894136692552
+    },
+    {
+      "metric": "ValueDrift(column=EXT_SOURCE_1,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.03298921143826156
+    },
+    {
+      "metric": "ValueDrift(column=INST_DPD_MAX_12M,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.02624307776842052
+    },
+    {
+      "metric": "ValueDrift(column=APP_GOODS_CREDIT,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.0899943811258245
+    },
+    {
+      "metric": "ValueDrift(column=CC_UTIL_MEAN_12M,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.0757573076434532
+    },
+    {
+      "metric": "ValueDrift(column=DAYS_EMPLOYED,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.04489789570905858
+    },
+    {
+      "metric": "ValueDrift(column=PREV_REFUSED_SHARE,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.0385166787883864
+    },
+    {
+      "metric": "ValueDrift(column=BUR_DEBT_RATIO_ACTIVE,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.0244161525919672
+    },
+    {
+      "metric": "ValueDrift(column=INST_LATE_SHARE,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.08169658172243381
+    },
+    {
+      "metric": "ValueDrift(column=APP_ANNUITY_CREDIT,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.5750972700159453
+    },
+    {
+      "metric": "ValueDrift(column=BUR_ACTIVE_SHARE,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.06440482572553927
+    },
+    {
+      "metric": "ValueDrift(column=PREV_ASKED_GRANTED_RATIO,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.038876025612630205
+    },
+    {
+      "metric": "ValueDrift(column=PREV_AMT_CREDIT_MEAN,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.049915157113507344
+    },
+    {
+      "metric": "ValueDrift(column=OWN_CAR_AGE,method=Wasserstein distance (normed),threshold=0.1)",
+      "value": 0.04030727027263715
+    },
+    {
+      "metric": "ValueDrift(column=OCCUPATION_TYPE,method=Jensen-Shannon distance,threshold=0.1)",
+      "value": 0.01793527120292752
+    },
+    {
+      "metric": "ValueDrift(column=NAME_INCOME_TYPE,method=Jensen-Shannon distance,threshold=0.1)",
+      "value": 0.01154002318203466
+    },
+    {
+      "metric": "ValueDrift(column=NAME_EDUCATION_TYPE,method=Jensen-Shannon distance,threshold=0.1)",
+      "value": 0.01516194856535782
+    }
+  ]
+}

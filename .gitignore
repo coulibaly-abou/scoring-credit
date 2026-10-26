@@ -11,6 +11,9 @@ access_token
 # Artefacts de modèles (régénérables, tracés dans MLflow)
 artifacts/
 
+# Rapport HTML Evidently (~5 Mo, régénérable par `make evidently`)
+reports/monitoring/evidently_drift.html
+
 # MLflow et logs
 mlruns.db
 mlruns/

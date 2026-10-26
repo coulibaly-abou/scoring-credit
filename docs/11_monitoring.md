@@ -69,3 +69,22 @@ La dérive est l'**alerte précoce**, le backtesting le **verdict**. Une dérive
 | **Recommandation** | **aucune action** | **analyse approfondie et comité** |
 
 **Lecture du mois B** : le score reste stable (PSI 0,004), mais la collecte d'`EXT_SOURCE_1` a changé (14 points de manquants en moins). Le monitoring par variable détecte ce changement alors que le monitoring du score seul l'aurait manqué. Comme la classe « manquant » d'`EXT_SOURCE_1` porte son propre risque, ce changement peut décaler la calibration sans bouger la distribution du score. D'où l'analyse et l'anticipation du backtesting, et non une refonte à l'aveugle.
+
+## 6. Recoupement avec Evidently
+
+`make evidently` produit un rapport HTML interactif (`reports/monitoring/evidently_drift.html`, non versionné car volumineux et régénérable) et un résumé versionné ([evidently_summary.json](../reports/monitoring/evidently_summary.json)). Le rapport porte sur les 18 variables du champion, du train complet vers `application_test`.
+
+**Exécution isolée** : Evidently 0.7.23, sa dernière version, ne supporte pas pandas 3, version utilisée par le projet. Plutôt que de rétrograder pandas pour tout le projet et de risquer de modifier les résultats, le rapport tourne dans un environnement éphémère (`uv run --isolated`). Le script ne lit que des fichiers, sans importer le package.
+
+| Variable | Evidently (valeurs brutes) | PSI sur les classes du modèle |
+|---|---|---|
+| `APP_ANNUITY_CREDIT` | **Wasserstein 0,575 : dérive** (seuil 0,1) | 0,054 : vert |
+| `APP_GOODS_CREDIT` | 0,090 | 0,031 |
+| `INST_LATE_SHARE` | 0,082 | 0,006 |
+| 15 autres variables | < 0,08 | < 0,07 |
+
+**Les deux mesures sont complémentaires, pas contradictoires** :
+- le PSI calculé sur les classes de la grille mesure la dérive **telle que le modèle la voit**, c'est-à-dire son effet sur le score (PSI du score 0,004) ;
+- Evidently, sur les valeurs brutes, montre que **l'entrée elle-même a changé** : les crédits sont 23 % plus courts (Phase 3).
+
+Le modèle absorbe aujourd'hui ce décalage, mais c'est le signal précoce d'un changement de gamme de produits. Il justifie une revue du binning d'`APP_ANNUITY_CREDIT` au prochain recalibrage.
