@@ -1,0 +1,53 @@
+{
+  "fingerprint": "a2330d6f9a26c9dc6c7b315db896ea61188bab22dbd0d975a58ee4f238f195eb",
+  "splits": [
+    {
+      "split": "test",
+      "n": 61502,
+      "bad_rate": 0.08072908198107379,
+      "revolving_share": 0.09518389645865175
+    },
+    {
+      "split": "train",
+      "n": 184503,
+      "bad_rate": 0.08073039462772963,
+      "revolving_share": 0.09520170403733273
+    },
+    {
+      "split": "validation",
+      "n": 61502,
+      "bad_rate": 0.08072908198107379,
+      "revolving_share": 0.09521641572631784
+    }
+  ],
+  "cv_folds": [
+    {
+      "cv_fold": 0,
+      "n": 36901,
+      "bad_rate": 0.08072951952521612
+    },
+    {
+      "cv_fold": 1,
+      "n": 36901,
+      "bad_rate": 0.0807024199886182
+    },
+    {
+      "cv_fold": 2,
+      "n": 36900,
+      "bad_rate": 0.08073170731707317
+    },
+    {
+      "cv_fold": 3,
+      "n": 36900,
+      "bad_rate": 0.08073170731707317
+    },
+    {
+      "cv_fold": 4,
+      "n": 36901,
+      "bad_rate": 0.08075661906181404
+    }
+  ],
+  "multi_application_rows": 16489,
+  "groups_spanning_splits": 0,
+  "groups_spanning_cv_folds": 0
+}

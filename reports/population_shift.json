@@ -1,0 +1,12 @@
+{
+  "all_features": {
+    "adversarial_auc": 0.9624596316760935,
+    "ess": 32146.14692188507,
+    "ess_share": 0.10453793546776194
+  },
+  "without_bureau_balance": {
+    "adversarial_auc": 0.9480414062844238,
+    "ess": 42494.73675807536,
+    "ess_share": 0.13819112006580456
+  }
+}

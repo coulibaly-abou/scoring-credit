@@ -1,0 +1,9 @@
+# Stratégie de validation (Phase 3, docs/03_validation.md).
+
+# Découpage externe en 5 blocs par groupe-personne : 1 bloc test, 1 bloc validation, 3 blocs train,
+# soit 20 % / 20 % / 60 %.
+holdout_folds: 5
+# Validation croisée interne sur le train (sélection, binning, hyperparamètres).
+cv_folds: 5
+# Strates : défaut × type de contrat (le revolving a un taux de défaut et un EAD différents).
+strata: [TARGET, NAME_CONTRACT_TYPE]

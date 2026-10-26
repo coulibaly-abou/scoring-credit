@@ -7,7 +7,7 @@ export PYTHONIOENCODING := utf-8
 .DEFAULT_GOAL := help
 .PHONY: help install lint format typecheck test test-all ci \
         data data-download data-convert data-schemas data-validate data-quality \
-        features eda mlflow-ui clean
+        features eda split shift mlflow-ui clean
 
 help: ## Liste les cibles disponibles
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -57,6 +57,12 @@ features: ## Table de modélisation -> data/processed/features_{train,test}.parq
 
 eda: ## Analyses univariées et bivariées -> reports/eda/
 	$(RUN) scoring eda
+
+split: ## Découpage train/validation/test par personne -> data/processed/splits.parquet
+	$(RUN) scoring split
+
+shift: ## Validation adversariale train vs application_test -> reports/population_shift.json
+	$(RUN) scoring shift
 
 mlflow-ui: ## Interface MLflow sur http://127.0.0.1:5000
 	$(RUN) mlflow ui --backend-store-uri sqlite:///mlruns.db

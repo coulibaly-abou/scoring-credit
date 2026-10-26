@@ -117,6 +117,14 @@ class EconomicsConfig(_Strict):
         return self.net_margin / (self.net_margin + self.lgd)
 
 
+class ValidationConfig(_Strict):
+    """Stratégie de découpage (Phase 3)."""
+
+    holdout_folds: int = Field(ge=3)
+    cv_folds: int = Field(ge=2)
+    strata: list[str]
+
+
 class Config(_Strict):
     """Configuration complète du projet."""
 
@@ -128,6 +136,7 @@ class Config(_Strict):
     logging: LoggingConfig
     tables: dict[str, TableConfig]
     economics: EconomicsConfig
+    validation: ValidationConfig
 
 
 def find_project_root() -> Path:
@@ -157,7 +166,7 @@ def _read_yaml(path: Path) -> dict[str, Any]:
 
 
 def load_config(root: Path | None = None) -> Config:
-    """Charge ``configs/base.yaml`` et ``configs/economics.yaml``.
+    """Charge ``configs/base.yaml``, ``economics.yaml`` et ``validation.yaml``.
 
     Args:
         root: racine du dépôt ; détectée automatiquement si absente.
@@ -168,6 +177,7 @@ def load_config(root: Path | None = None) -> Config:
     root = (root or find_project_root()).resolve()
     base = _read_yaml(root / "configs" / "base.yaml")
     base["economics"] = _read_yaml(root / "configs" / "economics.yaml")
+    base["validation"] = _read_yaml(root / "configs" / "validation.yaml")
     base["paths"] = {name: root / rel for name, rel in base["paths"].items()}
     base["root"] = root
     return Config.model_validate(base)

@@ -7,7 +7,9 @@ import json
 import logging
 import sys
 from collections.abc import Sequence
+from pathlib import Path
 
+import numpy as np
 import polars as pl
 
 from scoring.config import Config, load_config
@@ -16,9 +18,17 @@ from scoring.data.download import build_manifest, download_kaggle, verify_sizes
 from scoring.data.quality import run_quality_checks
 from scoring.data.schema import read_schema, snapshot_schema, validate_table, write_schema
 from scoring.eda import categorical_profile, target_summary, univariate_numeric
-from scoring.features.build import build_features
+from scoring.features.build import build_features, frame_fingerprint
 from scoring.logging_utils import setup_logging
 from scoring.reproducibility import set_global_seed
+from scoring.validation import (
+    adversarial_oof,
+    assign_splits,
+    effective_sample_size,
+    importance_weights,
+    summarize_splits,
+    to_numeric_matrix,
+)
 
 logger = logging.getLogger("scoring.cli")
 
@@ -70,8 +80,7 @@ def _cmd_quality(cfg: Config, args: argparse.Namespace) -> int:
     tables = {t: pl.scan_parquet(cfg.paths.interim / f"{t}.parquet") for t in cfg.tables}
     report = run_quality_checks(tables)
     target = cfg.paths.reports / "quality_report.json"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    _write_json(target, report)
     logger.info("Rapport qualité : %s", target)
     return 0
 
@@ -84,11 +93,64 @@ def _cmd_build(cfg: Config, args: argparse.Namespace) -> int:
 def _cmd_eda(cfg: Config, args: argparse.Namespace) -> int:
     df = pl.read_parquet(cfg.paths.processed / "features_train.parquet")
     out = cfg.paths.reports / "eda"
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "target_summary.json").write_text(json.dumps(target_summary(df), indent=2) + "\n")
+    _write_json(out / "target_summary.json", target_summary(df))
     univariate_numeric(df).write_csv(out / "univariate_numeric.csv")
     categorical_profile(df).write_csv(out / "categorical_profile.csv")
     logger.info("EDA écrite dans %s", out)
+    return 0
+
+
+def _write_json(path: Path, content: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(content, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def _cmd_split(cfg: Config, args: argparse.Namespace) -> int:
+    df = pl.read_parquet(cfg.paths.processed / "features_train.parquet")
+    v = cfg.validation
+    splits = assign_splits(df, v.strata, v.holdout_folds, v.cv_folds, cfg.project.seed)
+    splits.write_parquet(cfg.paths.processed / "splits.parquet", compression="zstd")
+    summary = {"fingerprint": frame_fingerprint(splits), **summarize_splits(df, splits)}
+    _write_json(cfg.paths.reports / "splits_summary.json", summary)
+    logger.info(
+        "Découpage écrit ; groupes à cheval sur deux blocs : %d", summary["groups_spanning_splits"]
+    )
+    return 0 if summary["groups_spanning_splits"] == 0 else 1
+
+
+def _cmd_shift(cfg: Config, args: argparse.Namespace) -> int:
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from sklearn.metrics import roc_auc_score
+
+    train = pl.read_parquet(cfg.paths.processed / "features_train.parquet").drop("TARGET")
+    new = pl.read_parquet(cfg.paths.processed / "features_test.parquet")
+    both = pl.concat([train, new])
+    is_new = np.r_[np.zeros(train.height), np.ones(new.height)]
+    report: dict[str, object] = {}
+    variants = {
+        "all_features": [c for c in new.columns if c != "SK_ID_CURR"],
+        "without_bureau_balance": [
+            c for c in new.columns if c != "SK_ID_CURR" and not c.startswith("BUR_BB_")
+        ],
+    }
+    for name, columns in variants.items():
+        X = to_numeric_matrix(both, columns)
+        p = adversarial_oof(
+            HistGradientBoostingClassifier(max_iter=100, random_state=cfg.project.seed),
+            X[: train.height],
+            X[train.height :],
+            n_splits=3,
+            seed=cfg.project.seed,
+        )
+        w = importance_weights(p[: train.height])
+        ess = effective_sample_size(w)
+        report[name] = {
+            "adversarial_auc": float(roc_auc_score(is_new, p)),
+            "ess": ess,
+            "ess_share": ess / train.height,
+        }
+        logger.info("%s : %s", name, report[name])
+    _write_json(cfg.paths.reports / "population_shift.json", report)
     return 0
 
 
@@ -123,6 +185,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     eda = groups.add_parser("eda", help="analyses exploratoires sur features_train")
     eda.set_defaults(func=_cmd_eda)
+    groups.add_parser("split", help="découpage train/validation/test et plis de CV").set_defaults(
+        func=_cmd_split
+    )
+    groups.add_parser(
+        "shift", help="validation adversariale train vs application_test"
+    ).set_defaults(func=_cmd_shift)
     return parser
 
 
