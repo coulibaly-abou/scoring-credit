@@ -1,0 +1,15 @@
+# Hypothèses économiques validées en Phase 0 (décisions D5 et D9, docs/00_cadrage.md §6).
+# Toute modification doit être tracée : ces valeurs pilotent le cut-off.
+
+ead_factor: 1.0        # EAD = ead_factor × AMT_CREDIT
+lgd: 0.60
+net_margin: 0.05       # marge nette annuelle, en fraction de l'EAD
+
+sensitivity:
+  ead_factor: [0.8, 1.0]
+  lgd: [0.40, 0.60, 0.80]
+  net_margin: [0.03, 0.05, 0.08]
+
+acceptance:
+  main: 0.80           # scénario principal : profit max sous taux d'acceptation >= 80 %
+  sensitivity: [0.70, 0.90]

@@ -1,0 +1,57 @@
+# Configuration technique du projet. Les chemins sont relatifs à la racine du dépôt.
+
+project:
+  name: scoring-pd-octroi
+  seed: 42
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  logs: logs
+  schemas: configs/schemas
+
+kaggle:
+  competition: home-credit-default-risk
+
+mlflow:
+  # SQLite : pas de serveur à lancer, et le Model Registry (Phase 10) est supporté.
+  tracking_uri: sqlite:///mlruns.db
+  artifact_location: mlartifacts
+  experiment: pd-octroi
+
+logging:
+  level: INFO
+
+# Contrat des tables brutes. `key` = clé primaire attendue (unicité + non-nullité testées).
+# Une clé vide signifie qu'aucune unicité n'est garantie a priori ; elle sera établie en Phase 2.
+tables:
+  application_train:
+    file: application_train.csv
+    key: [SK_ID_CURR]
+    target: TARGET
+  application_test:
+    file: application_test.csv
+    key: [SK_ID_CURR]
+  bureau:
+    file: bureau.csv
+    key: [SK_ID_BUREAU]
+  bureau_balance:
+    file: bureau_balance.csv
+    key: [SK_ID_BUREAU, MONTHS_BALANCE]
+  previous_application:
+    file: previous_application.csv
+    key: [SK_ID_PREV]
+  installments_payments:
+    file: installments_payments.csv
+    key: []
+  credit_card_balance:
+    file: credit_card_balance.csv
+    key: []
+  pos_cash_balance:
+    file: POS_CASH_balance.csv
+    key: []
+  columns_description:
+    file: HomeCredit_columns_description.csv
+    key: []
+    encoding: latin1

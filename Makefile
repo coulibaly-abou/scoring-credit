@@ -1,0 +1,55 @@
+# Point d'entrée unique des tâches du projet. Sous Windows : exécuter depuis Git Bash.
+UV ?= uv
+RUN := $(UV) run
+export PYTHONHASHSEED := 0
+
+.DEFAULT_GOAL := help
+.PHONY: help install lint format typecheck test test-all ci \
+        data data-download data-convert data-schemas data-validate mlflow-ui clean
+
+help: ## Liste les cibles disponibles
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
+
+install: ## Crée l'environnement (Python 3.11 + dépendances verrouillées) et les hooks git
+	$(UV) sync --locked --all-groups
+	$(RUN) pre-commit install
+
+lint: ## Ruff + vérification du formatage black
+	$(RUN) ruff check src tests
+	$(RUN) black --check src tests
+
+format: ## Corrige automatiquement lint et formatage
+	$(RUN) ruff check --fix src tests
+	$(RUN) black src tests
+
+typecheck: ## mypy strict sur le package
+	$(RUN) mypy src
+
+test: ## Tests unitaires (sans données réelles), comme en CI
+	$(RUN) pytest -m "not data"
+
+test-all: ## Tous les tests, y compris ceux sur données Kaggle réelles
+	$(RUN) pytest
+
+ci: lint typecheck test ## Reproduit la CI en local
+
+data: data-download data-convert data-validate ## Chaîne données complète
+
+data-download: ## Télécharge Home Credit et écrit data/raw/MANIFEST.json
+	$(RUN) scoring data download
+
+data-convert: ## CSV bruts -> data/interim/*.parquet
+	$(RUN) scoring data convert
+
+data-schemas: ## Fige les contrats de schéma (une seule fois, puis commit)
+	$(RUN) scoring data snapshot-schemas
+
+data-validate: ## Valide les Parquet contre leurs contrats
+	$(RUN) scoring data validate
+
+mlflow-ui: ## Interface MLflow sur http://127.0.0.1:5000
+	$(RUN) mlflow ui --backend-store-uri sqlite:///mlruns.db
+
+clean: ## Supprime caches et artefacts régénérables (jamais data/raw)
+	rm -rf .pytest_cache .ruff_cache .mypy_cache .coverage htmlcov
+	find . -type d -name __pycache__ -prune -exec rm -rf {} +

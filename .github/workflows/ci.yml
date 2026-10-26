@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONHASHSEED: "0"
+
+jobs:
+  quality:
+    name: Lint, typage, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Installer les dépendances verrouillées
+        run: uv sync --locked --all-groups
+
+      - name: Lint (ruff)
+        run: uv run ruff check src tests
+
+      - name: Formatage (black)
+        run: uv run black --check src tests
+
+      - name: Typage (mypy)
+        run: uv run mypy src
+
+      # Les données Kaggle ne sont pas redistribuables : la CI teste les contrôles
+      # qualité sur données synthétiques ; la validation des vraies tables se fait
+      # en local via `make data-validate`.
+      - name: Tests unitaires et contrôles qualité
+        run: uv run pytest -m "not data"

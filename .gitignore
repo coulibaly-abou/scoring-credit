@@ -1,0 +1,37 @@
+# Données : jamais versionnées (licence Kaggle, volume). Seule l'arborescence l'est.
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# Identifiants
+kaggle.json
+access_token
+.env
+
+# MLflow et logs
+mlruns.db
+mlruns/
+mlartifacts/
+logs/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Outils
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

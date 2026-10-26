@@ -1,0 +1,38 @@
+# Les outils Python passent par `uv run` : mêmes versions que uv.lock et la CI,
+# pas de second jeu de versions à maintenir dans ce fichier.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: black
+        name: black
+        entry: uv run black
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy
+        entry: uv run mypy src
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: no-raw-data
+        name: interdire les données et identifiants
+        entry: Données ou identifiants Kaggle détectés dans le commit
+        language: fail
+        files: (^data/.*\.(csv|parquet|zip)$|kaggle\.json$|access_token$)
