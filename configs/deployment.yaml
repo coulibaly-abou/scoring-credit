@@ -8,3 +8,6 @@ cutoff_scenario: "champion | principal (>= 80 %)"
 # orientées vers un analyste.
 manual_review_relative_band: 0.25
 max_batch_size: 1000
+# Scores externes : exclus des motifs « actionnables » renvoyés en complément (Phase 9,
+# P9-3) ; le client ne peut pas agir sur l'évaluation d'un tiers.
+external_score_features: [EXT_SOURCE_1, EXT_SOURCE_2, EXT_SOURCE_3]

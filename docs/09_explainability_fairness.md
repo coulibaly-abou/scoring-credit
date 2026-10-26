@@ -83,3 +83,26 @@ Retirer le proxy du sexe le plus fort coûte 0,24 point de Gini et améliore l'�
 | P9-2 | **Âge : documenter, ne pas corriger par l'âge.** L'écart d'acceptation reflète un risque réel. Le corriger demanderait d'utiliser l'âge dans le modèle, ce que la CCD2 et la non-discrimination déconseillent. Par contre : surveillance dédiée du segment < 30 ans, et orientation de ses refus proches du seuil vers l'étude manuelle | Équité de traitement vs équité de résultat |
 | P9-3 | **Motifs hors scores externes** communiqués en complément, et motifs exigés du fournisseur | Explicabilité RGPD art. 22 |
 | P9-4 | Variables exclues pour raison éthique ou de politique : sexe, défauts de l'entourage (`DEF/OBS_*_SOCIAL_CIRCLE`), taux d'effort (règle de politique), métadonnées de dépôt | Déjà appliqué |
+
+## 4. Mise en œuvre de P9-3 : motifs actionnables (v1.0.1)
+
+L'API renvoie désormais deux listes pour toute décision non acceptée :
+- `reason_codes` : les 3 principaux motifs, tous critères confondus ;
+- `reason_codes_actionable` : les 3 principaux motifs **hors scores externes** (`configs/deployment.yaml`), ceux sur lesquels le client peut agir.
+
+Premier motif actionnable des 12 170 demandes non acceptées du test :
+
+| Motif | Part |
+|---|---|
+| R40 Ancienneté dans l'emploi actuel | 39,5 % |
+| R12 Utilisation élevée du crédit renouvelable (12 mois) | 18,9 % |
+| R31 Durée du crédit demandé | 11,1 % |
+| R13 Demandes de crédit précédemment refusées | 9,8 % |
+| R15 Historique de crédit limité auprès de l'établissement | 7,1 % |
+| R30 Frais ou assurances financés au-delà du prix du bien | 4,4 % |
+| R10 Retards de paiement sur 12 mois | 4,2 % |
+| R11 Part élevée d'échéances payées en retard | 3,5 % |
+
+**100 % des non-acceptés reçoivent au moins un motif actionnable.**
+
+L'ancienneté dans l'emploi, premier motif actionnable, est aussi le principal proxy de l'âge (AUC 0,72 pour « moins de 30 ans ») : c'est par elle que passe l'écart d'acceptation des jeunes demandeurs. C'est un critère de solvabilité légitime (stabilité des revenus), mais l'analyste qui instruit les dossiers en étude manuelle doit savoir que ce motif pèse structurellement sur les moins de 30 ans.

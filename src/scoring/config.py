@@ -235,6 +235,7 @@ class DeploymentConfig(_Strict):
     cutoff_scenario: str
     manual_review_relative_band: float = Field(ge=0.0, lt=1.0)
     max_batch_size: int = Field(ge=1)
+    external_score_features: list[str] = Field(default_factory=list)
 
 
 class Config(_Strict):

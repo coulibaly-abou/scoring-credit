@@ -106,7 +106,11 @@ class ScoreResult(BaseModel):
     grade: int = Field(description="Classe de risque (1 = meilleur)")
     grade_pd: float
     decision: Literal["accepté", "étude manuelle", "refusé"]
-    reason_codes: list[Reason]
+    reason_codes: list[Reason] = Field(description="3 principaux motifs, tous critères confondus")
+    reason_codes_actionable: list[Reason] = Field(
+        default_factory=list,
+        description="3 principaux motifs hors scores externes : ceux sur lesquels le client peut agir",
+    )
     model_version: str
 
 

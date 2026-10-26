@@ -117,6 +117,7 @@ def bundle(tmp_path_factory: pytest.TempPathFactory) -> Path:
             f: {"code": f"R{i:02d}", "label": f"Motif {f}"} for i, f in enumerate(FEATURES)
         },
         "test_gini": 0.5,
+        "external_score_features": ["EXT_SOURCE_1", "EXT_SOURCE_2", "EXT_SOURCE_3"],
     }
     (out / "metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
     return out
@@ -164,6 +165,8 @@ def test_service_decisions_and_reasons(service: ScoringService) -> None:
             assert 1 <= len(r["reason_codes"]) <= 3
             lost = [x["points_lost"] for x in r["reason_codes"]]
             assert lost == sorted(lost, reverse=True)
+            actionable = [x["feature"] for x in r["reason_codes_actionable"]]
+            assert actionable and not any(f.startswith("EXT_SOURCE") for f in actionable)
 
 
 def test_decision_bands(service: ScoringService) -> None:

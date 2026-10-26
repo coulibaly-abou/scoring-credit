@@ -94,6 +94,15 @@ class ScoringService:
         reasons = scorecard_reasons(
             self.model, None, self.reason_codes, points=points, best=self.best_points
         )
+        external = frozenset(self.metadata.get("external_score_features", []))
+        actionable = scorecard_reasons(
+            self.model,
+            None,
+            self.reason_codes,
+            points=points,
+            best=self.best_points,
+            exclude=external,
+        )
         results = []
         for i, app in enumerate(applications):
             result = {
@@ -105,6 +114,10 @@ class ScoringService:
                 "decision": decisions[i],
                 # Motifs fournis pour toute décision non acceptée (droit à l'explication).
                 "reason_codes": [] if decisions[i] == DECISION_ACCEPT else reasons[i],
+                # Motifs sur lesquels le client peut agir (hors scores externes, P9-3).
+                "reason_codes_actionable": (
+                    [] if decisions[i] == DECISION_ACCEPT else actionable[i]
+                ),
                 "model_version": self.metadata["model_version"],
             }
             results.append(result)

@@ -49,20 +49,24 @@ def scorecard_reasons(
     top: int = 3,
     points: np.ndarray | None = None,
     best: np.ndarray | None = None,
+    exclude: frozenset[str] = frozenset(),
 ) -> list[list[dict[str, Any]]]:
     """Top ``top`` motifs par demande (points perdus décroissants ; 0 point perdu = pas de motif).
 
     ``points`` (matrice déjà calculée) et ``best`` (points maximaux) évitent de recalculer
     les WOE et la grille : le service de scoring les fournit pour tenir sa latence.
+    ``exclude`` écarte des variables des motifs (ex. scores externes, sur lesquels le
+    client ne peut pas agir : Phase 9, P9-3).
     """
     if points is None:
         assert df is not None
         points = model.points_matrix(df)
     best = max_points(model) if best is None else best
     shortfall = best[None, :] - points
+    eligible = np.array([f not in exclude for f in model.features])
     out = []
     for row in shortfall:
-        order = np.argsort(-row, kind="stable")[:top]
+        order = [j for j in np.argsort(-row, kind="stable") if eligible[j]][:top]
         out.append(
             [
                 {

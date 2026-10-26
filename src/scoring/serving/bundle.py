@@ -49,6 +49,7 @@ def build_bundle(cfg: Config) -> Path:
         "cutoff_scenario": dc.cutoff_scenario,
         "cutoff_pd": decision["scenarios"][dc.cutoff_scenario]["validation"]["cutoff_pd"],
         "manual_review_relative_band": dc.manual_review_relative_band,
+        "external_score_features": dc.external_score_features,
         "grade_edges": evaluation["rating_grades"]["champion"]["score_edges"],
         "grade_pd": {str(int(r.grade)): float(r.grade_pd) for r in grades.itertuples()},
         "reason_codes": {f: {"code": c.code, "label": c.label} for f, c in catalogue.items()},
