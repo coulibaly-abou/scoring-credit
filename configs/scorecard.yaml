@@ -1,0 +1,25 @@
+# Phase 5 — scorecard logistique (docs/05_scorecard.md).
+
+scaling:
+  # Convention de marché : 600 points <-> cote bons/mauvais de 50:1, et 20 points
+  # doublent la cote (PDO). Plus le score est élevé, moins le risque est grand.
+  base_score: 600
+  base_odds: 50
+  pdo: 20
+
+calibration:
+  # Méthodes comparées en validation croisée à 5 plis sur le bloc validation ;
+  # la plus basse en log-loss est retenue, puis réajustée sur tout le bloc.
+  methods: [platt, isotonic]
+  cv_folds: 5
+
+# Hypothèse de taux de défaut de long terme (central tendency). Non estimable ici :
+# une seule période observée (8,07 %). Valeur posée = observé + 0,5 pt de prudence.
+# Sert uniquement à produire une PD « alignée » de référence ; la décision d'octroi
+# utilise la PD calibrée point-in-time (cadrage §1).
+central_tendency: 0.0857
+
+significance_level: 0.05
+
+# Baseline « legacy » simulée (D6) : logistique sur 5 variables brutes.
+legacy_features: [APP_AGE_YEARS, AMT_INCOME_TOTAL, AMT_CREDIT, DAYS_EMPLOYED, NAME_CONTRACT_TYPE]

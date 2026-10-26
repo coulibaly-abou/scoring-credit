@@ -8,6 +8,9 @@ kaggle.json
 access_token
 .env
 
+# Artefacts de modèles (régénérables, tracés dans MLflow)
+artifacts/
+
 # MLflow et logs
 mlruns.db
 mlruns/

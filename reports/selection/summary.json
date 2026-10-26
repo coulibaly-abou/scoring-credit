@@ -1,0 +1,145 @@
+{
+  "n_columns": 183,
+  "n_excluded_a_priori": 46,
+  "n_candidates": 137,
+  "n_after_univariate": 60,
+  "n_after_redundancy": 44,
+  "n_selected": 18,
+  "selected": [
+    "EXT_SOURCE_3",
+    "EXT_SOURCE_2",
+    "EXT_SOURCE_1",
+    "INST_DPD_MAX_12M",
+    "APP_GOODS_CREDIT",
+    "OCCUPATION_TYPE",
+    "CC_UTIL_MEAN_12M",
+    "DAYS_EMPLOYED",
+    "PREV_REFUSED_SHARE",
+    "BUR_DEBT_RATIO_ACTIVE",
+    "INST_LATE_SHARE",
+    "APP_ANNUITY_CREDIT",
+    "NAME_INCOME_TYPE",
+    "NAME_EDUCATION_TYPE",
+    "BUR_ACTIVE_SHARE",
+    "PREV_ASKED_GRANTED_RATIO",
+    "PREV_AMT_CREDIT_MEAN",
+    "OWN_CAR_AGE"
+  ],
+  "cv_auc": 0.7569922719158442,
+  "max_vif": 1.3402160140206896,
+  "reasons": [
+    {
+      "reason": "iv_too_low",
+      "len": 74
+    },
+    {
+      "reason": "redundant_family",
+      "len": 33
+    },
+    {
+      "reason": "not_selected_stepwise",
+      "len": 26
+    },
+    {
+      "reason": null,
+      "len": 18
+    },
+    {
+      "reason": "ethics_social_circle",
+      "len": 4
+    },
+    {
+      "reason": "collection_artefact",
+      "len": 3
+    },
+    {
+      "reason": "process_metadata",
+      "len": 2
+    },
+    {
+      "reason": "bin_below_min_size",
+      "len": 2
+    },
+    {
+      "reason": "exact_duplicate",
+      "len": 2
+    },
+    {
+      "reason": "redundant_with FLOORSMAX_AVG (rho=0.85)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with CC_UTIL_MEAN_12M (rho=0.75)",
+      "len": 1
+    },
+    {
+      "reason": "iv_unstable_across_folds",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with INST_LATE_SHARE (rho=0.80)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with FLOORSMAX_AVG (rho=0.73)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with AMT_GOODS_PRICE (rho=0.91)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with FLOORSMAX_AVG (rho=0.82)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with REGION_RATING_CLIENT_W_CITY (rho=0.95)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with INST_LATE_SHARE (rho=0.90)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with POS_DPD_SHARE (rho=0.75)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with PREV_REFUSED_SHARE (rho=0.83)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with NAME_INCOME_TYPE (rho=0.77)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with ENTRANCES_AVG (rho=0.75)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with INST_DPD_MAX_12M (rho=0.92)",
+      "len": 1
+    },
+    {
+      "reason": "protected_attribute",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with INST_DPD_MAX_12M (rho=0.71)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with FLOORSMAX_AVG (rho=0.83)",
+      "len": 1
+    },
+    {
+      "reason": "policy_rule",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with DAYS_EMPLOYED (rho=0.94)",
+      "len": 1
+    }
+  ],
+  "artifact": "artifacts/selection_binning.joblib"
+}

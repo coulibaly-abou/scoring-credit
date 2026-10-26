@@ -216,7 +216,7 @@ def previous_features(previous: pl.LazyFrame) -> FeatureBlock:
         Feature(
             "PREV_ASKED_GRANTED_RATIO",
             ratio(pl.col("AMT_APPLICATION"), pl.col("AMT_CREDIT")).filter(approved).mean(),
-            "Montant demandé / montant accordé (moyenne des accords ; > 1 = accord réduit)",
+            "Montant demandé / accordé, moyenne des accords (< 1 = assurance ou frais financés en plus)",
         ),
         Feature(
             "PREV_AMT_CREDIT_MEAN",

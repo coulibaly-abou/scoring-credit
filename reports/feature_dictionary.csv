@@ -30,7 +30,7 @@ previous_application,PREV_REFUSED_SHARE,Taux de refus historique du client
 previous_application,PREV_N_12M,Demandes déposées dans les 12 derniers mois
 previous_application,PREV_N_REFUSED_12M,Refus dans les 12 derniers mois
 previous_application,PREV_DAYS_LAST_DECISION,"Ancienneté (jours, négatif) de la dernière décision"
-previous_application,PREV_ASKED_GRANTED_RATIO,Montant demandé / montant accordé (moyenne des accords ; > 1 = accord réduit)
+previous_application,PREV_ASKED_GRANTED_RATIO,"Montant demandé / accordé, moyenne des accords (< 1 = assurance ou frais financés en plus)"
 previous_application,PREV_AMT_CREDIT_MEAN,Montant moyen des crédits antérieurs accordés
 previous_application,PREV_CNT_PAYMENT_MEAN,Nombre moyen d'échéances des crédits antérieurs accordés
 previous_application,PREV_DOWN_PAYMENT_RATE_MEAN,Taux d'apport moyen des crédits antérieurs accordés

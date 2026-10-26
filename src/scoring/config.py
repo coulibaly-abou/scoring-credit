@@ -125,6 +125,82 @@ class ValidationConfig(_Strict):
     strata: list[str]
 
 
+class BinningParams(_Strict):
+    """Contraintes du binning optimal supervisé."""
+
+    min_bin_size: float = Field(gt=0.0, lt=0.5)
+    max_n_bins: int = Field(ge=2)
+    max_n_prebins: int = Field(ge=2)
+    cat_cutoff: float = Field(gt=0.0, lt=0.5)
+    default_trend: str
+
+
+class SelectionParams(_Strict):
+    """Seuils de sélection des variables."""
+
+    iv_min: float = Field(ge=0.0)
+    iv_suspect: float = Field(gt=0.0)
+    iv_fold_cv_max: float = Field(gt=0.0)
+    psi_new_population_max: float = Field(gt=0.0)
+    corr_max: float = Field(gt=0.0, le=1.0)
+    vif_max: float = Field(gt=1.0)
+    max_features: int = Field(ge=1)
+    min_auc_gain: float = Field(ge=0.0)
+
+
+class FeatureConfig(_Strict):
+    """Configuration de la Phase 4 (``configs/binning.yaml``)."""
+
+    binning: BinningParams
+    exclude: dict[str, list[str]]
+    exclude_suffixes: list[str]
+    sensitive: list[str]
+    category_merges: dict[str, dict[str, str]] = Field(default_factory=dict)
+    trends: dict[Literal["ascending", "descending"], dict[str, str]]
+    selection: SelectionParams
+
+    def exclusion_reason(self, column: str) -> str | None:
+        """Motif d'exclusion d'une colonne, ou ``None`` si elle est candidate."""
+        for reason, columns in self.exclude.items():
+            if column in columns:
+                return reason
+        if any(column.endswith(s) for s in self.exclude_suffixes):
+            return "redundant_family"
+        return None
+
+    def trend_for(self, column: str) -> str:
+        """Sens de risque imposé par le métier, sinon la monotonie par défaut."""
+        for trend, columns in self.trends.items():
+            if column in columns:
+                return trend
+        return self.binning.default_trend
+
+
+class ScalingConfig(_Strict):
+    """Mise à l'échelle des points (score élevé = risque faible)."""
+
+    base_score: float
+    base_odds: float = Field(gt=0.0)
+    pdo: float = Field(gt=0.0)
+
+
+class CalibrationConfig(_Strict):
+    """Méthodes de calibration comparées."""
+
+    methods: list[Literal["platt", "isotonic"]]
+    cv_folds: int = Field(ge=2)
+
+
+class ScorecardConfig(_Strict):
+    """Configuration de la Phase 5 (``configs/scorecard.yaml``)."""
+
+    scaling: ScalingConfig
+    calibration: CalibrationConfig
+    central_tendency: float = Field(gt=0.0, lt=1.0)
+    significance_level: float = Field(gt=0.0, lt=1.0)
+    legacy_features: list[str]
+
+
 class Config(_Strict):
     """Configuration complète du projet."""
 
@@ -137,6 +213,8 @@ class Config(_Strict):
     tables: dict[str, TableConfig]
     economics: EconomicsConfig
     validation: ValidationConfig
+    features: FeatureConfig
+    scorecard: ScorecardConfig
 
 
 def find_project_root() -> Path:
@@ -178,6 +256,8 @@ def load_config(root: Path | None = None) -> Config:
     base = _read_yaml(root / "configs" / "base.yaml")
     base["economics"] = _read_yaml(root / "configs" / "economics.yaml")
     base["validation"] = _read_yaml(root / "configs" / "validation.yaml")
+    base["features"] = _read_yaml(root / "configs" / "binning.yaml")
+    base["scorecard"] = _read_yaml(root / "configs" / "scorecard.yaml")
     base["paths"] = {name: root / rel for name, rel in base["paths"].items()}
     base["root"] = root
     return Config.model_validate(base)

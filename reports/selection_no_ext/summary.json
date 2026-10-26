@@ -1,0 +1,151 @@
+{
+  "n_columns": 183,
+  "n_excluded_a_priori": 49,
+  "n_candidates": 134,
+  "n_after_univariate": 57,
+  "n_after_redundancy": 41,
+  "n_selected": 20,
+  "selected": [
+    "DAYS_EMPLOYED",
+    "INST_DPD_MAX_12M",
+    "BUR_ACTIVE_SHARE",
+    "APP_GOODS_CREDIT",
+    "OCCUPATION_TYPE",
+    "PREV_REFUSED_SHARE",
+    "BUR_DEBT_RATIO_ACTIVE",
+    "REGION_RATING_CLIENT_W_CITY",
+    "APP_AGE_YEARS",
+    "BUR_N_CREDITS_12M",
+    "NAME_EDUCATION_TYPE",
+    "DAYS_LAST_PHONE_CHANGE",
+    "CC_UTIL_MEAN_12M",
+    "INST_LATE_SHARE",
+    "APP_ANNUITY_CREDIT",
+    "OWN_CAR_AGE",
+    "FLOORSMAX_AVG",
+    "PREV_ASKED_GRANTED_RATIO",
+    "PREV_AMT_CREDIT_MEAN",
+    "BUR_N_ACTIVE"
+  ],
+  "cv_auc": 0.7197750282441765,
+  "max_vif": 1.4708805597648986,
+  "reasons": [
+    {
+      "reason": "iv_too_low",
+      "len": 74
+    },
+    {
+      "reason": "redundant_family",
+      "len": 33
+    },
+    {
+      "reason": "not_selected_stepwise",
+      "len": 21
+    },
+    {
+      "reason": null,
+      "len": 20
+    },
+    {
+      "reason": "ethics_social_circle",
+      "len": 4
+    },
+    {
+      "reason": "external_score_variant_R5",
+      "len": 3
+    },
+    {
+      "reason": "collection_artefact",
+      "len": 3
+    },
+    {
+      "reason": "process_metadata",
+      "len": 2
+    },
+    {
+      "reason": "bin_below_min_size",
+      "len": 2
+    },
+    {
+      "reason": "exact_duplicate",
+      "len": 2
+    },
+    {
+      "reason": "redundant_with INST_LATE_SHARE (rho=0.90)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with INST_LATE_SHARE (rho=0.80)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with FLOORSMAX_AVG (rho=0.73)",
+      "len": 1
+    },
+    {
+      "reason": "policy_rule",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with NAME_INCOME_TYPE (rho=0.77)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with ENTRANCES_AVG (rho=0.75)",
+      "len": 1
+    },
+    {
+      "reason": "protected_attribute",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with AMT_GOODS_PRICE (rho=0.91)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with POS_DPD_SHARE (rho=0.75)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with FLOORSMAX_AVG (rho=0.82)",
+      "len": 1
+    },
+    {
+      "reason": "iv_unstable_across_folds",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with CC_UTIL_MEAN_12M (rho=0.75)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with INST_DPD_MAX_12M (rho=0.92)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with REGION_RATING_CLIENT_W_CITY (rho=0.95)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with FLOORSMAX_AVG (rho=0.83)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with PREV_REFUSED_SHARE (rho=0.83)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with FLOORSMAX_AVG (rho=0.85)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with DAYS_EMPLOYED (rho=0.94)",
+      "len": 1
+    },
+    {
+      "reason": "redundant_with INST_DPD_MAX_12M (rho=0.71)",
+      "len": 1
+    }
+  ],
+  "artifact": "artifacts/selection_no_ext_binning.joblib"
+}

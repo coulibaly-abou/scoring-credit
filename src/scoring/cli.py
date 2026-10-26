@@ -154,6 +154,53 @@ def _cmd_shift(cfg: Config, args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_select(cfg: Config, args: argparse.Namespace) -> int:
+    import mlflow
+
+    from scoring.features.select import run_selection
+    from scoring.tracking import start_run
+
+    variant = "selection_no_ext" if args.without_ext_source else "selection"
+    extra = (
+        {f"EXT_SOURCE_{i}": "external_score_variant_R5" for i in (1, 2, 3)}
+        if args.without_ext_source
+        else None
+    )
+    with start_run(cfg, f"feature-{variant}", tags={"phase": "4", "variant": variant}):
+        summary = run_selection(cfg, n_jobs=args.n_jobs, variant=variant, extra_exclude=extra)
+        mlflow.log_metrics(
+            {
+                "cv_auc": summary["cv_auc"] or 0.0,
+                "n_selected": summary["n_selected"],
+                "max_vif": summary["max_vif"] or 0.0,
+            }
+        )
+        mlflow.log_artifacts(str(cfg.paths.reports / variant), artifact_path=variant)
+    logger.info("%d variables retenues, AUC CV %.4f", summary["n_selected"], summary["cv_auc"] or 0)
+    return 0
+
+
+def _log_metrics(prefix: str, metrics: dict[str, float]) -> None:
+    import mlflow
+
+    mlflow.log_metrics({f"{prefix}_{k}": v for k, v in metrics.items()})
+
+
+def _cmd_scorecard(cfg: Config, args: argparse.Namespace) -> int:
+    import mlflow
+
+    from scoring.models.train_scorecard import run_scorecard
+    from scoring.tracking import start_run
+
+    with start_run(cfg, f"scorecard-{args.selection}", tags={"phase": "5", "model": "scorecard"}):
+        report = run_scorecard(cfg, selection=args.selection)
+        for block, metrics in report["metrics"].items():
+            _log_metrics(block, metrics)
+        out = "scorecard" if args.selection == "selection" else f"scorecard_{args.selection}"
+        mlflow.log_artifacts(str(cfg.paths.reports / out), artifact_path=out)
+    return 1 if report["wrong_sign"] else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Construit le parseur d'arguments."""
     parser = argparse.ArgumentParser(prog="scoring", description=__doc__)
@@ -191,6 +238,22 @@ def build_parser() -> argparse.ArgumentParser:
     groups.add_parser(
         "shift", help="validation adversariale train vs application_test"
     ).set_defaults(func=_cmd_shift)
+    select = groups.add_parser("select", help="binning, WOE/IV et sélection des variables")
+    select.add_argument("--n-jobs", type=int, default=-1, help="processus parallèles")
+    select.add_argument(
+        "--without-ext-source",
+        action="store_true",
+        help="variante sans les scores externes EXT_SOURCE_* (risque R5)",
+    )
+    select.set_defaults(func=_cmd_select)
+    scorecard = groups.add_parser("scorecard", help="scorecard logistique champion (Phase 5)")
+    scorecard.add_argument(
+        "--selection",
+        default="selection",
+        choices=["selection", "selection_no_ext"],
+        help="variante de sélection de la Phase 4",
+    )
+    scorecard.set_defaults(func=_cmd_scorecard)
     return parser
 
 

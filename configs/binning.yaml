@@ -1,0 +1,113 @@
+# Phase 4 — binning, WOE/IV et sélection des variables (docs/04_features.md).
+# Tout est appris sur le seul bloc train (Phase 3).
+
+binning:
+  min_bin_size: 0.05        # >= 5 % des observations par classe : stabilité et lisibilité des points
+  max_n_bins: 8
+  max_n_prebins: 20
+  cat_cutoff: 0.01          # modalités < 1 % regroupées (classe « autres »)
+  default_trend: auto_asc_desc   # monotonie imposée par défaut (croissante ou décroissante)
+
+# Variables écartées avant toute analyse, avec la décision qui le justifie.
+exclude:
+  identifiers: [SK_ID_CURR, TARGET]
+  protected_attribute:            # D7 : conservé pour l'audit d'équité uniquement
+    - CODE_GENDER
+  ethics_social_circle:           # P2-3 : défauts de l'entourage
+    - DEF_30_CNT_SOCIAL_CIRCLE
+    - DEF_60_CNT_SOCIAL_CIRCLE
+    - OBS_30_CNT_SOCIAL_CIRCLE
+    - OBS_60_CNT_SOCIAL_CIRCLE
+  collection_artefact:            # P3-3 : manquant = collecte, pas client (70 % -> 13 %)
+    - BUR_BB_DPD_SHARE
+    - BUR_BB_DPD_SHARE_12M
+    - BUR_BB_WORST_STATUS
+  exact_duplicate:                # P2-5
+    - FLAG_EMP_PHONE              # = DAYS_EMPLOYED_ANOM
+    - DAYS_BIRTH                  # = APP_AGE_YEARS
+  policy_rule:                    # P2-4 : seuil de politique d'octroi, pas variable du modèle
+    - APP_ANNUITY_INCOME
+  process_metadata:               # heure/jour de dépôt : aucun lien causal avec la solvabilité
+    - WEEKDAY_APPR_PROCESS_START
+    - HOUR_APPR_PROCESS_START
+
+# Familles redondantes (Spearman > 0,95, Phase 2) : seule la moyenne `_AVG` est candidate.
+exclude_suffixes: [_MODE, _MEDI]
+
+# Attributs sensibles candidats : sélection possible, mais signalés pour l'arbitrage Phase 9.
+sensitive: [APP_AGE_YEARS, CNT_CHILDREN, NAME_FAMILY_STATUS, CNT_FAM_MEMBERS]
+
+# Sens de risque imposé par le métier (taux de défaut en fonction de la variable).
+# « ascending » = le risque augmente avec la valeur. Les DAYS_* sont négatifs : une valeur
+# proche de 0 = événement récent.
+trends:
+  descending:
+    EXT_SOURCE_1: score externe, plus élevé = meilleur
+    EXT_SOURCE_2: score externe, plus élevé = meilleur
+    EXT_SOURCE_3: score externe, plus élevé = meilleur
+    APP_AGE_YEARS: stabilité de vie croissante avec l'âge
+    APP_EMPLOYED_AGE: ancienneté professionnelle relative
+    APP_GOODS_CREDIT: moins de frais/assurances financés = apport implicite
+    PREV_DOWN_PAYMENT_RATE_MEAN: apport plus élevé = engagement plus fort
+  ascending:
+    DAYS_EMPLOYED: emploi récent = moins de stabilité
+    DAYS_ID_PUBLISH: pièce d'identité récente
+    DAYS_REGISTRATION: changement d'adresse récent
+    DAYS_LAST_PHONE_CHANGE: changement de téléphone récent
+    BUR_DAYS_LAST_CREDIT: crédit bureau récent = endettement en cours
+    BUR_N_CREDITS_12M: recherche de crédit récente
+    BUR_ACTIVE_SHARE: crédits encore ouverts
+    BUR_DEBT_RATIO_ACTIVE: encours peu remboursé
+    BUR_OVERDUE_AMT: impayés en cours
+    BUR_MAX_DAYS_OVERDUE: retard en cours
+    PREV_REFUSED_SHARE: refus passés
+    PREV_N_REFUSED: refus passés
+    PREV_N_REFUSED_12M: refus récents
+    INST_LATE_SHARE: retards de paiement
+    INST_LATE_SHARE_12M: retards récents
+    INST_LATE30_SHARE: retards graves
+    INST_DPD_MEAN: retards de paiement
+    INST_DPD_MAX: retards de paiement
+    INST_DPD_MAX_12M: retards récents
+    INST_UNDERPAID_SHARE: paiements partiels
+    POS_DPD_SHARE: retards POS
+    POS_DPD_SHARE_12M: retards POS récents
+    POS_DPD_MAX: retards POS
+    CC_UTIL_MEAN: tension sur le crédit renouvelable
+    CC_UTIL_MEAN_12M: tension récente
+    CC_UTIL_MAX: tension maximale
+    CC_DPD_SHARE: retards carte
+    CC_ATM_DRAWINGS_MEAN: retraits d'espèces à crédit
+    REGION_RATING_CLIENT: région notée plus risquée
+    REGION_RATING_CLIENT_W_CITY: région notée plus risquée
+
+selection:
+  iv_min: 0.02              # en dessous : pouvoir prédictif négligeable (Siddiqi)
+  iv_suspect: 0.5           # au-dessus : revue anti-fuite obligatoire
+  iv_fold_cv_max: 0.25      # écart-type / moyenne de l'IV entre plis : stabilité de l'information
+  psi_new_population_max: 0.25   # P3-4 : stabilité sur application_test
+  corr_max: 0.70            # |corrélation| entre WOE : redondance
+  vif_max: 5.0
+  max_features: 20
+  min_auc_gain: 0.0005      # gain d'AUC moyen en CV pour ajouter une variable
+
+# Regroupements métier des modalités rares (< 1 %), appliqués avant le binning et en production.
+# Règle : vers la modalité voisine par nature ET par taux de défaut observé (Phase 2).
+# Motif : optbinning n'impose pas la taille minimale de classe aux modalités catégorielles ;
+# une modalité de quelques dizaines de cas recevrait des points arbitraires.
+category_merges:
+  NAME_EDUCATION_TYPE:
+    Academic degree: Higher education          # 164 cas, diplôme supérieur
+  NAME_INCOME_TYPE:
+    Businessman: Commercial associate          # 10 cas, activité indépendante
+    Student: Working                           # 18 cas
+    Unemployed: Working                        # 22 cas : risque sous-estimé -> règle de politique
+    Maternity leave: Working                   # 5 cas, salariée en congé
+  OCCUPATION_TYPE:
+    HR staff: Core staff                       # emplois de bureau, 6,4-7,9 % de défaut
+    IT staff: Core staff
+    Secretaries: Core staff
+    Realty agents: Core staff
+    Private service staff: Core staff
+    Waiters/barmen staff: Laborers             # emplois manuels, 11-17 % de défaut
+    Low-skill Laborers: Laborers

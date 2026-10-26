@@ -1,0 +1,88 @@
+{
+  "selection": "selection",
+  "features": [
+    "EXT_SOURCE_3",
+    "EXT_SOURCE_2",
+    "EXT_SOURCE_1",
+    "INST_DPD_MAX_12M",
+    "APP_GOODS_CREDIT",
+    "OCCUPATION_TYPE",
+    "CC_UTIL_MEAN_12M",
+    "DAYS_EMPLOYED",
+    "PREV_REFUSED_SHARE",
+    "BUR_DEBT_RATIO_ACTIVE",
+    "INST_LATE_SHARE",
+    "APP_ANNUITY_CREDIT",
+    "NAME_INCOME_TYPE",
+    "NAME_EDUCATION_TYPE",
+    "BUR_ACTIVE_SHARE",
+    "PREV_ASKED_GRANTED_RATIO",
+    "PREV_AMT_CREDIT_MEAN",
+    "OWN_CAR_AGE"
+  ],
+  "n_features": 18,
+  "wrong_sign": [],
+  "not_significant": [],
+  "calibration_log_loss_cv": {
+    "platt": 0.24708234161997641,
+    "isotonic": 0.24741410652731172
+  },
+  "calibration_method": "platt",
+  "effective_pdo": 20.24049806247121,
+  "central_tendency": {
+    "target": 0.0857,
+    "logit_shift": 0.07131171502994214,
+    "mean_pd_before": 0.08072908212296005,
+    "mean_pd_after": 0.08570000000000001
+  },
+  "score_range_train": [
+    444.0,
+    677.0
+  ],
+  "metrics": {
+    "train_raw": {
+      "auc": 0.7600899987711727,
+      "gini": 0.5201799975423453,
+      "ks": 0.39164767731936867,
+      "brier": 0.06805246589990496,
+      "brier_skill": 0.08301149766465699,
+      "log_loss": 0.24632266443810436,
+      "mean_pd": 0.08073039462772962,
+      "observed_rate": 0.08073039462772963,
+      "pd_to_observed": 0.9999999999999998
+    },
+    "validation_raw": {
+      "auc": 0.7563504518897258,
+      "gini": 0.5127009037794517,
+      "ks": 0.38312812857129397,
+      "brier": 0.06814740990053679,
+      "brier_skill": 0.0817185333265773,
+      "log_loss": 0.2471139889165431,
+      "mean_pd": 0.08077138510980032,
+      "observed_rate": 0.08072908198107379,
+      "pd_to_observed": 1.0005240134990814
+    },
+    "validation_calibrated": {
+      "auc": 0.7564309506446428,
+      "gini": 0.5128619012892857,
+      "ks": 0.3848289780412941,
+      "brier": 0.0681265761353803,
+      "brier_skill": 0.08199926681963532,
+      "log_loss": 0.2470673290687935,
+      "mean_pd": 0.08072908212296005,
+      "observed_rate": 0.08072908198107379,
+      "pd_to_observed": 1.0000000017575608
+    },
+    "validation_legacy": {
+      "auc": 0.6191296270062858,
+      "gini": 0.23825925401257164,
+      "ks": 0.18371309960889537,
+      "brier": 0.07326572986823211,
+      "brier_skill": 0.0127495384124785,
+      "log_loss": 0.274187974144663,
+      "mean_pd": 0.08080922071594485,
+      "observed_rate": 0.08072908198107379,
+      "pd_to_observed": 1.0009926873055468
+    }
+  }
+}
