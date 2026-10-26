@@ -1,0 +1,16 @@
+.git
+.venv
+data
+mlruns.db
+mlartifacts
+logs
+reports
+notebooks
+tests
+docs
+artifacts/*
+!artifacts/bundle
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.mypy_cache

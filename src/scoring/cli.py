@@ -201,6 +201,100 @@ def _cmd_scorecard(cfg: Config, args: argparse.Namespace) -> int:
     return 1 if report["wrong_sign"] else 0
 
 
+def _cmd_challenger(cfg: Config, args: argparse.Namespace) -> int:
+    import mlflow
+
+    from scoring.models.train_challenger import run_challenger
+    from scoring.tracking import start_run
+
+    with start_run(cfg, "challenger-lightgbm", tags={"phase": "6", "model": "lightgbm"}):
+        report = run_challenger(cfg, n_trials=args.n_trials)
+        mlflow.log_params({f"lgb_{k}": v for k, v in report["best_params"].items()})
+        for name, metrics in report["metrics_validation"].items():
+            _log_metrics(f"validation_{name}", metrics)
+        mlflow.log_artifacts(str(cfg.paths.reports / "challenger"), artifact_path="challenger")
+    return 0
+
+
+def _cmd_evaluate(cfg: Config, args: argparse.Namespace) -> int:
+    import mlflow
+
+    from scoring.models.evaluate import run_evaluation
+    from scoring.tracking import start_run
+
+    with start_run(cfg, "evaluation-test", tags={"phase": "7", "test_evaluation": "true"}):
+        report = run_evaluation(cfg)
+        for name, metrics in report["discrimination_calibration"].items():
+            _log_metrics(f"test_{name}", {k: v for k, v in metrics.items() if isinstance(v, float)})
+        mlflow.log_artifacts(str(cfg.paths.reports / "evaluation"), artifact_path="evaluation")
+    return 0
+
+
+def _cmd_decide(cfg: Config, args: argparse.Namespace) -> int:
+    import mlflow
+
+    from scoring.models.decide import run_decision
+    from scoring.tracking import start_run
+
+    with start_run(cfg, "decision-strategy", tags={"phase": "8"}):
+        run_decision(cfg)
+        mlflow.log_artifacts(str(cfg.paths.reports / "decision"), artifact_path="decision")
+    return 0
+
+
+def _cmd_audit(cfg: Config, args: argparse.Namespace) -> int:
+    import mlflow
+
+    from scoring.models.audit import run_audit
+    from scoring.tracking import start_run
+
+    with start_run(cfg, "explainability-fairness", tags={"phase": "9"}):
+        run_audit(cfg)
+        mlflow.log_artifacts(str(cfg.paths.reports / "audit"), artifact_path="audit")
+    return 0
+
+
+def _cmd_bundle(cfg: Config, args: argparse.Namespace) -> int:
+    from scoring.serving.bundle import build_bundle, register_bundle
+    from scoring.tracking import start_run
+
+    bundle = build_bundle(cfg)
+    logger.info("Bundle écrit : %s", bundle)
+    if args.register:
+        with start_run(cfg, "deployment-bundle", tags={"phase": "10"}):
+            uri = register_bundle(cfg, bundle)
+        logger.info("Modèle enregistré : %s", uri)
+    return 0
+
+
+def _cmd_monitor(cfg: Config, args: argparse.Namespace) -> int:
+    from scoring.models.train_scorecard import load_block
+    from scoring.monitoring import backtest_report, drift_report, load_thresholds, recommendation
+    from scoring.serving.service import ScoringService
+
+    service = ScoringService.load(cfg.root / "artifacts" / "bundle")
+    thresholds = load_thresholds(cfg.root / "configs" / "monitoring.yaml")
+    reference = load_block(cfg, "train")
+    batches = {
+        "mois_A_bloc_test": load_block(cfg, "test"),
+        "mois_B_application_test": pl.read_parquet(cfg.paths.processed / "features_test.parquet"),
+    }
+    report = {}
+    for name, batch in batches.items():
+        drift = drift_report(service, reference, batch, thresholds)
+        backtest = (
+            backtest_report(service, batch, thresholds) if "TARGET" in batch.columns else None
+        )
+        report[name] = {
+            "drift": drift,
+            "backtest": backtest,
+            "recommendation": recommendation(drift, backtest),
+        }
+        logger.info("%s : dérive %s, %s", name, drift["status"], report[name]["recommendation"])
+    _write_json(cfg.paths.reports / "monitoring" / "monitoring_report.json", report)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Construit le parseur d'arguments."""
     parser = argparse.ArgumentParser(prog="scoring", description=__doc__)
@@ -254,6 +348,26 @@ def build_parser() -> argparse.ArgumentParser:
         help="variante de sélection de la Phase 4",
     )
     scorecard.set_defaults(func=_cmd_scorecard)
+    challenger = groups.add_parser("challenger", help="challenger LightGBM (Phase 6)")
+    challenger.add_argument("--n-trials", type=int, default=None, help="essais Optuna")
+    challenger.set_defaults(func=_cmd_challenger)
+    groups.add_parser("evaluate", help="évaluation finale sur le bloc test (Phase 7)").set_defaults(
+        func=_cmd_evaluate
+    )
+    groups.add_parser("decide", help="cut-off, swap-set, reject inference (Phase 8)").set_defaults(
+        func=_cmd_decide
+    )
+    groups.add_parser("audit", help="motifs de refus, SHAP et équité (Phase 9)").set_defaults(
+        func=_cmd_audit
+    )
+    bundle = groups.add_parser("bundle", help="bundle de déploiement (Phase 10)")
+    bundle.add_argument(
+        "--register", action="store_true", help="enregistrer dans le Model Registry"
+    )
+    bundle.set_defaults(func=_cmd_bundle)
+    groups.add_parser("monitor", help="dérive et backtesting simulés (Phase 11)").set_defaults(
+        func=_cmd_monitor
+    )
     return parser
 
 

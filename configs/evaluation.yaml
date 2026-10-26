@@ -1,0 +1,8 @@
+# Phase 7 — évaluation complète (docs/07_evaluation.md). Bloc test utilisé une seule fois.
+
+n_bootstrap: 1000
+rating:
+  max_grades: 10
+  min_share: 0.03        # >= 3 % des demandes par classe : PD de classe stable
+binomial_alpha: 0.01     # test bilatéral par classe ; 1 % limite les fausses alertes sur 10 classes
+min_segment_defaults: 50

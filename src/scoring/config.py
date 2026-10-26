@@ -201,6 +201,42 @@ class ScorecardConfig(_Strict):
     legacy_features: list[str]
 
 
+class ChallengerConfig(_Strict):
+    """Configuration de la Phase 6 (``configs/challenger.yaml``)."""
+
+    learning_rate: float = Field(gt=0.0, le=1.0)
+    max_rounds: int = Field(ge=10)
+    early_stopping_rounds: int = Field(ge=5)
+    n_trials: int = Field(ge=1)
+    rounds_multiplier: float = Field(ge=1.0)
+    search_space: dict[str, list[float]]
+
+
+class RatingConfig(_Strict):
+    """Construction des classes de risque."""
+
+    max_grades: int = Field(ge=3)
+    min_share: float = Field(gt=0.0, lt=0.5)
+
+
+class EvaluationConfig(_Strict):
+    """Configuration de la Phase 7 (``configs/evaluation.yaml``)."""
+
+    n_bootstrap: int = Field(ge=100)
+    rating: RatingConfig
+    binomial_alpha: float = Field(gt=0.0, lt=0.5)
+    min_segment_defaults: int = Field(ge=1)
+
+
+class DeploymentConfig(_Strict):
+    """Configuration de la Phase 10 (``configs/deployment.yaml``)."""
+
+    model_name: str
+    cutoff_scenario: str
+    manual_review_relative_band: float = Field(ge=0.0, lt=1.0)
+    max_batch_size: int = Field(ge=1)
+
+
 class Config(_Strict):
     """Configuration complète du projet."""
 
@@ -215,6 +251,9 @@ class Config(_Strict):
     validation: ValidationConfig
     features: FeatureConfig
     scorecard: ScorecardConfig
+    challenger: ChallengerConfig
+    evaluation: EvaluationConfig
+    deployment: DeploymentConfig
 
 
 def find_project_root() -> Path:
@@ -258,6 +297,9 @@ def load_config(root: Path | None = None) -> Config:
     base["validation"] = _read_yaml(root / "configs" / "validation.yaml")
     base["features"] = _read_yaml(root / "configs" / "binning.yaml")
     base["scorecard"] = _read_yaml(root / "configs" / "scorecard.yaml")
+    base["challenger"] = _read_yaml(root / "configs" / "challenger.yaml")
+    base["evaluation"] = _read_yaml(root / "configs" / "evaluation.yaml")
+    base["deployment"] = _read_yaml(root / "configs" / "deployment.yaml")
     base["paths"] = {name: root / rel for name, rel in base["paths"].items()}
     base["root"] = root
     return Config.model_validate(base)

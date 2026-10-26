@@ -1,0 +1,23 @@
+# Phase 11 — seuils de monitoring (docs/11_monitoring.md).
+# Chaque indicateur a un seuil orange (surveillance renforcée, analyse) et rouge (action).
+
+drift:                      # mensuel, dès la mise en production (pas besoin des défauts)
+  score_psi: {amber: 0.10, red: 0.25}
+  variable_psi: {amber: 0.10, red: 0.25}
+  missing_rate_change: {amber: 0.05, red: 0.10}     # écart absolu de taux de manquants
+  acceptance_rate_change: {amber: 0.05, red: 0.10}  # écart absolu vs taux cible (80 %)
+  mean_pd_relative_change: {amber: 0.10, red: 0.20}
+
+backtesting:                # dès que les défauts à 12 mois sont observables
+  gini_drop: {amber: 0.05, red: 0.10}               # baisse absolue vs Gini de développement
+  pd_to_observed: {amber: [0.85, 1.15], red: [0.75, 1.25]}
+  grades_rejected_binomial: {amber: 2, red: 3}      # nombre de classes rejetées à 1 %
+
+reference_gini: 0.513       # Gini validation du champion (Phase 5)
+target_acceptance: 0.80     # D9
+
+# Actions (docs/11_monitoring.md §3) :
+#  - recalibrage : discrimination intacte (Gini OK) mais niveau de PD décalé
+#                  -> réajuster la fonction score -> PD sur données récentes ;
+#  - refonte     : Gini en rouge, ou PSI rouge sur >= 3 variables, ou rupture de
+#                  population (nouveau produit, nouveau canal, changement réglementaire).

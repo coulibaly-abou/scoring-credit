@@ -1,0 +1,175 @@
+{
+  "thresholds_pd": {
+    "champion": 0.11901452087258987,
+    "challenger": 0.11799262002169127
+  },
+  "fairness_summary": {
+    "champion | sexe": {
+      "min_disparate_impact": 0.9119331487655452
+    },
+    "champion | age": {
+      "min_disparate_impact": 0.6971902090756887
+    },
+    "challenger | sexe": {
+      "min_disparate_impact": 0.9017047242436075
+    },
+    "challenger | age": {
+      "min_disparate_impact": 0.721006355854925
+    }
+  },
+  "proxy_auc_all_features": {
+    "sexe (homme)": 0.7255956795616215,
+    "âge < 30 ans": 0.8241503246539558
+  },
+  "trade_off": [
+    {
+      "model": "champion",
+      "gini_test": 0.5048278181096852,
+      "acceptance_rate": 0.8021202562518293,
+      "bad_rate_accepted": 0.04897429660261088,
+      "disparate_impact_sex": 0.9119331487655452,
+      "disparate_impact_age": 0.6971902090756887,
+      "equal_opportunity_gap_sex": -0.06366661448828914
+    },
+    {
+      "model": "champion sans OCCUPATION_TYPE",
+      "gini_test": 0.5023809929673624,
+      "acceptance_rate": 0.8073883776137362,
+      "bad_rate_accepted": 0.0504269373288223,
+      "disparate_impact_sex": 0.9305480817099161,
+      "disparate_impact_age": 0.6925555881976952,
+      "equal_opportunity_gap_sex": -0.04899143874361345
+    }
+  ],
+  "n_refused_test": 12170,
+  "reason_examples": [
+    {
+      "SK_ID_CURR": 100063,
+      "score": 536.0,
+      "pd": 0.15530488085359845,
+      "reasons": [
+        {
+          "feature": "EXT_SOURCE_3",
+          "code": "R03",
+          "label": "Évaluation de solvabilité externe défavorable (source 3)",
+          "points_lost": 42.0
+        },
+        {
+          "feature": "EXT_SOURCE_2",
+          "code": "R02",
+          "label": "Évaluation de solvabilité externe défavorable (source 2)",
+          "points_lost": 14.0
+        },
+        {
+          "feature": "INST_DPD_MAX_12M",
+          "code": "R10",
+          "label": "Retards de paiement sur vos crédits au cours des 12 derniers mois",
+          "points_lost": 13.0
+        }
+      ]
+    },
+    {
+      "SK_ID_CURR": 100076,
+      "score": 539.0,
+      "pd": 0.14229934167495684,
+      "reasons": [
+        {
+          "feature": "EXT_SOURCE_3",
+          "code": "R03",
+          "label": "Évaluation de solvabilité externe défavorable (source 3)",
+          "points_lost": 42.0
+        },
+        {
+          "feature": "EXT_SOURCE_2",
+          "code": "R02",
+          "label": "Évaluation de solvabilité externe défavorable (source 2)",
+          "points_lost": 20.0
+        },
+        {
+          "feature": "EXT_SOURCE_1",
+          "code": "R01",
+          "label": "Évaluation de solvabilité externe défavorable (source 1)",
+          "points_lost": 16.0
+        }
+      ]
+    },
+    {
+      "SK_ID_CURR": 100079,
+      "score": 544.0,
+      "pd": 0.12265227650978029,
+      "reasons": [
+        {
+          "feature": "EXT_SOURCE_1",
+          "code": "R01",
+          "label": "Évaluation de solvabilité externe défavorable (source 1)",
+          "points_lost": 27.0
+        },
+        {
+          "feature": "EXT_SOURCE_2",
+          "code": "R02",
+          "label": "Évaluation de solvabilité externe défavorable (source 2)",
+          "points_lost": 20.0
+        },
+        {
+          "feature": "EXT_SOURCE_3",
+          "code": "R03",
+          "label": "Évaluation de solvabilité externe défavorable (source 3)",
+          "points_lost": 17.0
+        }
+      ]
+    }
+  ],
+  "shap_top10": [
+    {
+      "feature": "EXT_SOURCE_2",
+      "mean_abs_shap": 0.29554462518999886,
+      "share": 0.076432714562628
+    },
+    {
+      "feature": "EXT_SOURCE_3",
+      "mean_abs_shap": 0.26211575005938487,
+      "share": 0.06778745610338395
+    },
+    {
+      "feature": "EXT_SOURCE_1",
+      "mean_abs_shap": 0.16137107276756996,
+      "share": 0.041733220949558746
+    },
+    {
+      "feature": "AMT_ANNUITY",
+      "mean_abs_shap": 0.12223006006590147,
+      "share": 0.031610709502782955
+    },
+    {
+      "feature": "APP_GOODS_CREDIT",
+      "mean_abs_shap": 0.11725065208310177,
+      "share": 0.030322952471859017
+    },
+    {
+      "feature": "APP_ANNUITY_CREDIT",
+      "mean_abs_shap": 0.10959454193366114,
+      "share": 0.028342956113149943
+    },
+    {
+      "feature": "POS_REMAINING_INSTALMENTS",
+      "mean_abs_shap": 0.106164234094528,
+      "share": 0.027455821929058953
+    },
+    {
+      "feature": "ORGANIZATION_TYPE",
+      "mean_abs_shap": 0.09361362497557389,
+      "share": 0.02421002741068651
+    },
+    {
+      "feature": "PREV_AMT_CREDIT_MEAN",
+      "mean_abs_shap": 0.09300035546870983,
+      "share": 0.024051425801410176
+    },
+    {
+      "feature": "BUR_DEBT_RATIO_ACTIVE",
+      "mean_abs_shap": 0.08401739412145169,
+      "share": 0.021728283838869978
+    }
+  ],
+  "first_reason_agreement_champion_challenger": 0.7608554763447829
+}

@@ -1,0 +1,467 @@
+{
+  "mois_A_bloc_test": {
+    "drift": {
+      "n": 61502,
+      "mean_score": 568.643361191506,
+      "reference_mean_score": 568.72493130193,
+      "indicators": {
+        "score_psi": {
+          "value": 0.00024118483442556093,
+          "status": "vert"
+        },
+        "acceptance_rate": {
+          "value": 0.8021202562518293,
+          "status": "vert"
+        },
+        "mean_pd_relative_change": {
+          "value": 0.0013142120902747134,
+          "status": "vert"
+        },
+        "variables_psi_red": {
+          "value": 0,
+          "status": "vert"
+        },
+        "variables_missing_red": {
+          "value": 0,
+          "status": "vert"
+        }
+      },
+      "variables": [
+        {
+          "feature": "PREV_ASKED_GRANTED_RATIO",
+          "psi": 0.0003252249117521196,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0005591736395034255,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "BUR_DEBT_RATIO_ACTIVE",
+          "psi": 0.0002217676167575668,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0020166894265143953,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "EXT_SOURCE_3",
+          "psi": 0.00018551649668440643,
+          "psi_status": "vert",
+          "missing_rate_change": 0.003281245450102971,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "BUR_ACTIVE_SHARE",
+          "psi": 0.00018038623902435453,
+          "psi_status": "vert",
+          "missing_rate_change": 0.001721207597000729,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "PREV_AMT_CREDIT_MEAN",
+          "psi": 0.0001357953814846954,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0005429134769103991,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "EXT_SOURCE_2",
+          "psi": 0.00012393082161202414,
+          "psi_status": "vert",
+          "missing_rate_change": 9.217273508609026e-05,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "OCCUPATION_TYPE",
+          "psi": 0.00012155996514873856,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0018051642832298542,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "PREV_REFUSED_SHARE",
+          "psi": 9.750429491841766e-05,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0005266017602191045,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "NAME_INCOME_TYPE",
+          "psi": 7.725935902848096e-05,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "INST_LATE_SHARE",
+          "psi": 7.491001633077801e-05,
+          "psi_status": "vert",
+          "missing_rate_change": 0.000136337765107096,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "EXT_SOURCE_1",
+          "psi": 7.380349843641356e-05,
+          "psi_status": "vert",
+          "missing_rate_change": 0.004375542081318851,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "OWN_CAR_AGE",
+          "psi": 6.459794167731035e-05,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0006992645429643174,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "APP_GOODS_CREDIT",
+          "psi": 6.15303992367041e-05,
+          "psi_status": "vert",
+          "missing_rate_change": 6.502425881266456e-05,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "DAYS_EMPLOYED",
+          "psi": 5.864260650137277e-05,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0020999921247721876,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "CC_UTIL_MEAN_12M",
+          "psi": 4.498703024999766e-05,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0018064795736856265,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "INST_DPD_MAX_12M",
+          "psi": 3.128242364360187e-05,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0028393836458999733,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "APP_ANNUITY_CREDIT",
+          "psi": 1.3170004556972917e-05,
+          "psi_status": "vert",
+          "missing_rate_change": 1.6260162593028295e-05,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "NAME_EDUCATION_TYPE",
+          "psi": 1.0168901041485329e-07,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0,
+          "missing_status": "vert"
+        }
+      ],
+      "status": "vert"
+    },
+    "backtest": {
+      "n": 61502,
+      "observed_rate": 0.08072908198107379,
+      "indicators": {
+        "gini": {
+          "value": 0.5048278181096852,
+          "drop": 0.008172181890314767,
+          "status": "vert"
+        },
+        "pd_to_observed": {
+          "value": 1.000696264517532,
+          "status": "vert"
+        },
+        "grades_rejected_binomial": {
+          "value": 1,
+          "status": "vert"
+        },
+        "grades_monotone": {
+          "value": true,
+          "status": "vert"
+        }
+      },
+      "grades": [
+        {
+          "grade": 1,
+          "n": 4997,
+          "share": 0.08124939026373126,
+          "defaults": 53,
+          "observed_rate": 0.010606363818290974,
+          "grade_pd": 0.011259764045315495,
+          "mean_model_pd": 0.011239720810964079,
+          "binomial_p_value": 0.7372203815235444,
+          "rejected": false,
+          "monotone": true
+        },
+        {
+          "grade": 2,
+          "n": 8983,
+          "share": 0.14606029072225293,
+          "defaults": 201,
+          "observed_rate": 0.022375598352443505,
+          "grade_pd": 0.021697413702735282,
+          "mean_model_pd": 0.021697603136557657,
+          "binomial_p_value": 0.637894546469834,
+          "rejected": false,
+          "monotone": true
+        },
+        {
+          "grade": 3,
+          "n": 8365,
+          "share": 0.13601183701343045,
+          "defaults": 281,
+          "observed_rate": 0.03359234907352062,
+          "grade_pd": 0.03360010574923038,
+          "mean_model_pd": 0.03363861186502591,
+          "binomial_p_value": 1.0,
+          "rejected": false,
+          "monotone": true
+        },
+        {
+          "grade": 4,
+          "n": 5051,
+          "share": 0.08212741049071574,
+          "defaults": 183,
+          "observed_rate": 0.03623044941595724,
+          "grade_pd": 0.04403121084053195,
+          "mean_model_pd": 0.04403773016209229,
+          "binomial_p_value": 0.006060052368129385,
+          "rejected": true,
+          "monotone": true
+        },
+        {
+          "grade": 5,
+          "n": 7608,
+          "share": 0.12370329420181457,
+          "defaults": 424,
+          "observed_rate": 0.05573080967402734,
+          "grade_pd": 0.056126051328519014,
+          "mean_model_pd": 0.056151746829506397,
+          "binomial_p_value": 0.9009056428972906,
+          "rejected": false,
+          "monotone": true
+        },
+        {
+          "grade": 6,
+          "n": 7886,
+          "share": 0.1282234724074014,
+          "defaults": 624,
+          "observed_rate": 0.07912756784174486,
+          "grade_pd": 0.07596668263005105,
+          "mean_model_pd": 0.07590957542844401,
+          "binomial_p_value": 0.28795729117569036,
+          "rejected": false,
+          "monotone": true
+        },
+        {
+          "grade": 7,
+          "n": 4715,
+          "share": 0.07666417352281227,
+          "defaults": 468,
+          "observed_rate": 0.0992576882290562,
+          "grade_pd": 0.09897152880894593,
+          "mean_model_pd": 0.09887133938735586,
+          "binomial_p_value": 0.9416831209453953,
+          "rejected": false,
+          "monotone": true
+        },
+        {
+          "grade": 8,
+          "n": 6285,
+          "share": 0.10219179864069461,
+          "defaults": 878,
+          "observed_rate": 0.13969769291964995,
+          "grade_pd": 0.13121417488206857,
+          "mean_model_pd": 0.1316976773943512,
+          "binomial_p_value": 0.0476792895538813,
+          "rejected": false,
+          "monotone": true
+        },
+        {
+          "grade": 9,
+          "n": 4489,
+          "share": 0.07298949627654386,
+          "defaults": 886,
+          "observed_rate": 0.19737135219425261,
+          "grade_pd": 0.19073679483736602,
+          "mean_model_pd": 0.19100617635839862,
+          "binomial_p_value": 0.2623919665969833,
+          "rejected": false,
+          "monotone": true
+        },
+        {
+          "grade": 10,
+          "n": 3123,
+          "share": 0.050778836460602904,
+          "defaults": 967,
+          "observed_rate": 0.3096381684277938,
+          "grade_pd": 0.3296303614634009,
+          "mean_model_pd": 0.33186376597709405,
+          "binomial_p_value": 0.01734911841455765,
+          "rejected": false,
+          "monotone": true
+        }
+      ],
+      "status": "vert"
+    },
+    "recommendation": "aucune action : modèle stable"
+  },
+  "mois_B_application_test": {
+    "drift": {
+      "n": 48744,
+      "mean_score": 570.4747045790251,
+      "reference_mean_score": 568.72493130193,
+      "indicators": {
+        "score_psi": {
+          "value": 0.0038428065689749295,
+          "status": "vert"
+        },
+        "acceptance_rate": {
+          "value": 0.8184597078614804,
+          "status": "vert"
+        },
+        "mean_pd_relative_change": {
+          "value": 0.05754973118499662,
+          "status": "vert"
+        },
+        "variables_psi_red": {
+          "value": 0,
+          "status": "vert"
+        },
+        "variables_missing_red": {
+          "value": 1,
+          "status": "rouge"
+        }
+      },
+      "variables": [
+        {
+          "feature": "EXT_SOURCE_1",
+          "psi": 0.06376451283097828,
+          "psi_status": "vert",
+          "missing_rate_change": 0.14085650803146504,
+          "missing_status": "rouge"
+        },
+        {
+          "feature": "APP_ANNUITY_CREDIT",
+          "psi": 0.054410148340096304,
+          "psi_status": "vert",
+          "missing_rate_change": 0.00045984849505595424,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "APP_GOODS_CREDIT",
+          "psi": 0.030719224098362356,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0008780345035040081,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "PREV_AMT_CREDIT_MEAN",
+          "psi": 0.030037599736628184,
+          "psi_status": "vert",
+          "missing_rate_change": 0.03413877478339196,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "PREV_REFUSED_SHARE",
+          "psi": 0.009564445192380807,
+          "psi_status": "vert",
+          "missing_rate_change": 0.03436163753031942,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "EXT_SOURCE_2",
+          "psi": 0.00834208121328444,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0019767638342225533,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "PREV_ASKED_GRANTED_RATIO",
+          "psi": 0.007414196933805388,
+          "psi_status": "vert",
+          "missing_rate_change": 0.03417129457981803,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "EXT_SOURCE_3",
+          "psi": 0.006924201993343366,
+          "psi_status": "vert",
+          "missing_rate_change": 0.019015313160102187,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "INST_LATE_SHARE",
+          "psi": 0.006110568967338445,
+          "psi_status": "vert",
+          "missing_rate_change": 0.03527910455531656,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "BUR_DEBT_RATIO_ACTIVE",
+          "psi": 0.005671864665768032,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0031505110594354235,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "DAYS_EMPLOYED",
+          "psi": 0.005125162688628187,
+          "psi_status": "vert",
+          "missing_rate_change": 0.01064163837349641,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "BUR_ACTIVE_SHARE",
+          "psi": 0.0032082237243704365,
+          "psi_status": "vert",
+          "missing_rate_change": 0.010499789908932106,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "INST_DPD_MAX_12M",
+          "psi": 0.002817434442623965,
+          "psi_status": "vert",
+          "missing_rate_change": 0.017585069576499412,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "OCCUPATION_TYPE",
+          "psi": 0.001089031848242592,
+          "psi_status": "vert",
+          "missing_rate_change": 0.008022380059319878,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "NAME_EDUCATION_TYPE",
+          "psi": 0.0010191723283162685,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "NAME_INCOME_TYPE",
+          "psi": 0.000990396047738927,
+          "psi_status": "vert",
+          "missing_rate_change": 0.0,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "OWN_CAR_AGE",
+          "psi": 0.0007796834536505112,
+          "psi_status": "vert",
+          "missing_rate_change": 0.00239309782078323,
+          "missing_status": "vert"
+        },
+        {
+          "feature": "CC_UTIL_MEAN_12M",
+          "psi": 0.0004624089371039789,
+          "psi_status": "vert",
+          "missing_rate_change": 0.046961492165815355,
+          "missing_status": "vert"
+        }
+      ],
+      "status": "rouge"
+    },
+    "backtest": null,
+    "recommendation": "analyse approfondie et comité : dérive forte, backtesting à anticiper"
+  }
+}

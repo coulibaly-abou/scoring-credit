@@ -1,0 +1,96 @@
+{
+  "n_features": 137,
+  "n_monotone_constraints": 37,
+  "best_cv_auc": 0.7832934789080822,
+  "best_params": {
+    "num_leaves": 9,
+    "min_child_samples": 1925,
+    "feature_fraction": 0.3351658112330519,
+    "bagging_fraction": 0.9497704338298825,
+    "lambda_l1": 0.017274743153502463,
+    "lambda_l2": 0.3062037715206922,
+    "min_gain_to_split": 0.13237545046651472
+  },
+  "best_iterations_per_fold": [
+    853,
+    590,
+    1006,
+    1029,
+    919
+  ],
+  "num_rounds": 1099,
+  "n_trials": 30,
+  "n_pruned": 10,
+  "calibration_log_loss_cv": {
+    "platt": 0.23748549794083906,
+    "isotonic": 0.23821896681399074
+  },
+  "calibration_method": "platt",
+  "metrics_validation": {
+    "challenger": {
+      "auc": 0.7851200546136842,
+      "gini": 0.5702401092273683,
+      "ks": 0.4321340491921081,
+      "brier": 0.06590248962188469,
+      "brier_skill": 0.11196867326666216,
+      "log_loss": 0.23746301276621568,
+      "mean_pd": 0.08072530151083362,
+      "observed_rate": 0.08072908198107379,
+      "pd_to_observed": 0.999953170900159
+    },
+    "champion": {
+      "auc": 0.7564309506446428,
+      "gini": 0.5128619012892857,
+      "ks": 0.3848289780412941,
+      "brier": 0.0681265761353803,
+      "brier_skill": 0.08199926681963532,
+      "log_loss": 0.2470673290687935,
+      "mean_pd": 0.08072908212296005,
+      "observed_rate": 0.08072908198107379,
+      "pd_to_observed": 1.0000000017575608
+    },
+    "challenger_with_bureau_balance": {
+      "auc": 0.7856286076754163,
+      "gini": 0.5712572153508326,
+      "ks": 0.4352533710467853,
+      "brier": 0.06587006954170158,
+      "brier_skill": 0.11240553152471877,
+      "log_loss": 0.23731181491070455,
+      "mean_pd": 0.08072534004787017,
+      "observed_rate": 0.08072908198107379,
+      "pd_to_observed": 0.9999536482626609
+    }
+  },
+  "gini_ci_validation": {
+    "challenger": {
+      "estimate": 0.5702401092273683,
+      "ci_low": 0.5569168385301501,
+      "ci_high": 0.5825275492375669,
+      "p_value_le_0": 0.0
+    },
+    "champion": {
+      "estimate": 0.5128619012892857,
+      "ci_low": 0.4994407882927419,
+      "ci_high": 0.5264058857499256,
+      "p_value_le_0": 0.0
+    },
+    "challenger_minus_champion": {
+      "estimate": 0.05737820793808268,
+      "ci_low": 0.050611255269694046,
+      "ci_high": 0.06406532828357758,
+      "p_value_le_0": 0.0
+    },
+    "with_bb_minus_challenger": {
+      "estimate": 0.0010171061234642842,
+      "ci_low": -0.0010084088678192272,
+      "ci_high": 0.0030661452180879437,
+      "p_value_le_0": 0.138
+    }
+  },
+  "score_psi_new_population": {
+    "challenger": 0.005798504175077933,
+    "champion": 0.0038428065689749295,
+    "challenger_with_bureau_balance": 0.014555004600880325
+  },
+  "bureau_balance_gain_share": 0.004465320919767906
+}

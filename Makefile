@@ -7,7 +7,8 @@ export PYTHONIOENCODING := utf-8
 .DEFAULT_GOAL := help
 .PHONY: help install lint format typecheck test test-all ci \
         data data-download data-convert data-schemas data-validate data-quality \
-        features eda split shift mlflow-ui clean
+        features eda split shift select scorecard challenger evaluate decide audit \
+        bundle monitor api app models mlflow-ui clean
 
 help: ## Liste les cibles disponibles
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -63,6 +64,40 @@ split: ## Découpage train/validation/test par personne -> data/processed/splits
 
 shift: ## Validation adversariale train vs application_test -> reports/population_shift.json
 	$(RUN) scoring shift
+
+select: ## Phase 4 : binning, WOE/IV, sélection (avec et sans scores externes)
+	$(RUN) scoring select
+	$(RUN) scoring select --without-ext-source
+
+scorecard: ## Phase 5 : scorecard champion et modèle de repli
+	$(RUN) scoring scorecard
+	$(RUN) scoring scorecard --selection selection_no_ext
+
+challenger: ## Phase 6 : LightGBM optimisé par Optuna (~40 min)
+	$(RUN) scoring challenger
+
+evaluate: ## Phase 7 : évaluation finale sur le bloc test
+	$(RUN) scoring evaluate
+
+decide: ## Phase 8 : cut-off, swap-set, reject inference
+	$(RUN) scoring decide
+
+audit: ## Phase 9 : motifs de refus, SHAP, équité
+	$(RUN) scoring audit
+
+bundle: ## Phase 10 : bundle de déploiement + Model Registry MLflow
+	$(RUN) scoring bundle --register
+
+monitor: ## Phase 11 : dérive et backtesting simulés
+	$(RUN) scoring monitor
+
+models: select scorecard challenger evaluate decide audit bundle monitor ## Phases 4 à 11
+
+api: ## API de scoring sur http://127.0.0.1:8000/docs
+	$(RUN) uvicorn scoring.serving.api:app --port 8000
+
+app: ## Démo métier Streamlit
+	$(RUN) streamlit run app/streamlit_app.py
 
 mlflow-ui: ## Interface MLflow sur http://127.0.0.1:5000
 	$(RUN) mlflow ui --backend-store-uri sqlite:///mlruns.db

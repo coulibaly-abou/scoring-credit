@@ -1,0 +1,14 @@
+reason,share_first,share_top3
+R02 Évaluation de solvabilité externe défavorable (source 2),0.5735414954806902,0.9380443714050944
+R03 Évaluation de solvabilité externe défavorable (source 3),0.3709942481511915,0.9008216926869351
+R01 Évaluation de solvabilité externe défavorable (source 1),0.05538208709942481,0.8941659819227609
+R40 Ancienneté dans l'emploi actuel,0.0,0.09071487263763353
+R12 Utilisation élevée de votre crédit renouvelable sur les 12 derniers mois,8.216926869350862e-05,0.0847165160230074
+R13 Demandes de crédit précédemment refusées,0.0,0.029005751848808544
+R15 Historique de crédit limité auprès de notre établissement,0.0,0.02276088742810189
+R31 Durée du crédit demandé,0.0,0.012325390304026294
+R10 Retards de paiement sur vos crédits au cours des 12 derniers mois,0.0,0.01084634346754314
+R30 Part du crédit finançant des frais ou assurances au-delà du prix du bien,0.0,0.007723911257189811
+R11 Part élevée d'échéances payées en retard sur vos crédits précédents,0.0,0.0071487263763352505
+R20 Encours restant élevé sur vos crédits en cours dans d'autres établissements,0.0,0.0016433853738701725
+R41 Catégorie professionnelle,0.0,8.216926869350862e-05

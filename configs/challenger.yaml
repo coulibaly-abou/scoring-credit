@@ -1,0 +1,21 @@
+# Phase 6 — challenger LightGBM (docs/06_challenger.md).
+
+# Mêmes exclusions a priori que le champion (éthique, politique, doublons) pour que la
+# comparaison porte sur la méthode, pas sur des données différentes. Les BUR_BB_* (P3-3)
+# sont testés dans une variante dédiée.
+learning_rate: 0.05
+max_rounds: 3000
+early_stopping_rounds: 100
+n_trials: 30
+# Le nombre d'arbres final = moyenne des meilleurs nombres d'itérations en CV x ce facteur
+# (le modèle final voit 25 % de données en plus qu'un pli d'apprentissage).
+rounds_multiplier: 1.25
+
+search_space:
+  num_leaves: [8, 128]
+  min_child_samples: [100, 2000]
+  feature_fraction: [0.3, 0.9]
+  bagging_fraction: [0.5, 1.0]
+  lambda_l1: [0.001, 10.0]      # échelle log
+  lambda_l2: [0.001, 10.0]      # échelle log
+  min_gain_to_split: [0.0, 1.0]

@@ -1,0 +1,10 @@
+# Phase 10 — déploiement (docs/10_deployment.md).
+
+model_name: pd-octroi-champion
+# Scénario de cut-off retenu (Phase 8, D9) : clé du rapport de décision.
+cutoff_scenario: "champion | principal (>= 80 %)"
+# Contrôle humain (AI Act art. 14, RGPD art. 22) : les demandes dont la PD dépasse le
+# cut-off de moins de 25 % (en relatif) ne sont pas refusées automatiquement mais
+# orientées vers un analyste.
+manual_review_relative_band: 0.25
+max_batch_size: 1000

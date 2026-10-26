@@ -47,3 +47,48 @@ def calibration_metrics(y: np.ndarray, pd_hat: np.ndarray) -> dict[str, float]:
 def all_metrics(y: np.ndarray, pd_hat: np.ndarray) -> dict[str, float]:
     """Discrimination et calibration réunies."""
     return {**discrimination(y, pd_hat), **calibration_metrics(y, pd_hat)}
+
+
+def bootstrap_gini(
+    y: np.ndarray,
+    pd_hat: np.ndarray,
+    n_boot: int = 500,
+    seed: int = 0,
+    pd_other: np.ndarray | None = None,
+) -> dict[str, float]:
+    """Intervalle de confiance bootstrap (percentiles 2,5 / 97,5) du Gini.
+
+    Avec ``pd_other``, bootstrap **apparié** de l'écart Gini(pd_hat) - Gini(pd_other) :
+    les deux modèles sont évalués sur les mêmes rééchantillons, ce qui neutralise la
+    variabilité commune et donne un test bien plus puissant que la comparaison de
+    deux intervalles séparés.
+    """
+    rng = np.random.default_rng(seed)
+    n = len(y)
+    stats = np.empty(n_boot)
+    for b in range(n_boot):
+        idx = rng.integers(0, n, n)
+        g = 2 * roc_auc_score(y[idx], pd_hat[idx]) - 1
+        if pd_other is not None:
+            g -= 2 * roc_auc_score(y[idx], pd_other[idx]) - 1
+        stats[b] = g
+    point = 2 * roc_auc_score(y, pd_hat) - 1
+    if pd_other is not None:
+        point -= 2 * roc_auc_score(y, pd_other) - 1
+    low, high = np.percentile(stats, [2.5, 97.5])
+    return {
+        "estimate": float(point),
+        "ci_low": float(low),
+        "ci_high": float(high),
+        "p_value_le_0": float((stats <= 0).mean()),
+    }
+
+
+def score_psi(reference: np.ndarray, actual: np.ndarray, n_bins: int = 10) -> float:
+    """PSI d'un score continu, sur les déciles de la population de référence."""
+    edges = np.unique(np.quantile(reference, np.linspace(0, 1, n_bins + 1)[1:-1]))
+    ref = np.bincount(np.searchsorted(edges, reference, side="right"), minlength=len(edges) + 1)
+    act = np.bincount(np.searchsorted(edges, actual, side="right"), minlength=len(edges) + 1)
+    e = ref / ref.sum() + 1e-4
+    a = act / act.sum() + 1e-4
+    return float(np.sum((a - e) * np.log(a / e)))

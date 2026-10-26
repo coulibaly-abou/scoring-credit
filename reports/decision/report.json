@@ -1,0 +1,320 @@
+{
+  "economics": {
+    "lgd": 0.6,
+    "net_margin": 0.05,
+    "ead_factor": 1.0,
+    "break_even_pd": 0.07692307692307693
+  },
+  "scenarios": {
+    "champion | sans contrainte": {
+      "validation": {
+        "acceptance_rate": 0.6499951221098501,
+        "cutoff_pd": 0.07718430031977996,
+        "cutoff_score": 559.0,
+        "bad_rate_accepted": 0.03742245347208325,
+        "realised_profit": 661523034.1499883,
+        "cost_of_constraint": 0.0
+      },
+      "test": {
+        "acceptance_rate": 0.6481740431205489,
+        "bad_rate_accepted": 0.037928958458759786,
+        "realised_profit": 639474776.7750001,
+        "profit_per_application": 10397.625715830382
+      }
+    },
+    "champion | principal (>= 80 %)": {
+      "validation": {
+        "acceptance_rate": 0.8000065038535332,
+        "cutoff_pd": 0.11901452087258987,
+        "cutoff_score": 545.0,
+        "bad_rate_accepted": 0.049266289988211864,
+        "realised_profit": 570854468.4749796,
+        "cost_of_constraint": 90668565.67500865
+      },
+      "test": {
+        "acceptance_rate": 0.8021202562518293,
+        "bad_rate_accepted": 0.04897429660261088,
+        "realised_profit": 563040184.05,
+        "profit_per_application": 9154.82722594387
+      }
+    },
+    "champion | sensibilit\u00e9 (>= 70%)": {
+      "validation": {
+        "acceptance_rate": 0.705001463367045,
+        "cutoff_pd": 0.09029767901380512,
+        "cutoff_score": 554.0,
+        "bad_rate_accepted": 0.04059134205124657,
+        "realised_profit": 653863415.399985,
+        "cost_of_constraint": 7659618.750003338
+      },
+      "test": {
+        "acceptance_rate": 0.7091801892621378,
+        "bad_rate_accepted": 0.04188829787234043,
+        "realised_profit": 623284466.8500001,
+        "profit_per_application": 10134.37720480635
+      }
+    },
+    "champion | sensibilit\u00e9 (>= 90%)": {
+      "validation": {
+        "acceptance_rate": 0.9000032519267666,
+        "cutoff_pd": 0.1791145836139986,
+        "cutoff_score": 531.0,
+        "bad_rate_accepted": 0.060070096834802716,
+        "realised_profit": 419319071.77497745,
+        "cost_of_constraint": 242203962.37501085
+      },
+      "test": {
+        "acceptance_rate": 0.9062632109524893,
+        "bad_rate_accepted": 0.06173636901878465,
+        "realised_profit": 366862056.75000006,
+        "profit_per_application": 5965.042709993172
+      }
+    },
+    "challenger | sans contrainte": {
+      "validation": {
+        "acceptance_rate": 0.675002438945075,
+        "cutoff_pd": 0.07733752860579217,
+        "cutoff_score": null,
+        "bad_rate_accepted": 0.0332417979476803,
+        "realised_profit": 741484519.6499836,
+        "cost_of_constraint": 0.0
+      },
+      "test": {
+        "acceptance_rate": 0.6742544957887548,
+        "bad_rate_accepted": 0.03395389215780843,
+        "realised_profit": 734831342.7750001,
+        "profit_per_application": 11948.088562567073
+      }
+    },
+    "challenger | principal (>= 80 %)": {
+      "validation": {
+        "acceptance_rate": 0.8000065038535332,
+        "cutoff_pd": 0.11799262002169127,
+        "cutoff_score": null,
+        "bad_rate_accepted": 0.0442461688549246,
+        "realised_profit": 667355643.4499795,
+        "cost_of_constraint": 74128876.2000041
+      },
+      "test": {
+        "acceptance_rate": 0.7987382524145556,
+        "bad_rate_accepted": 0.04456070352577152,
+        "realised_profit": 647654449.5,
+        "profit_per_application": 10530.624199213034
+      }
+    },
+    "challenger | sensibilit\u00e9 (>= 70%)": {
+      "validation": {
+        "acceptance_rate": 0.7099931709537901,
+        "cutoff_pd": 0.08595839021940732,
+        "cutoff_score": null,
+        "bad_rate_accepted": 0.035977648513717764,
+        "realised_profit": 737081089.8749833,
+        "cost_of_constraint": 4403429.775000334
+      },
+      "test": {
+        "acceptance_rate": 0.7066762056518487,
+        "bad_rate_accepted": 0.036169527403248816,
+        "realised_profit": 728973641.0250001,
+        "profit_per_application": 11852.844477008879
+      }
+    },
+    "challenger | sensibilit\u00e9 (>= 90%)": {
+      "validation": {
+        "acceptance_rate": 0.9000032519267666,
+        "cutoff_pd": 0.189430436413972,
+        "cutoff_score": null,
+        "bad_rate_accepted": 0.05654718890013008,
+        "realised_profit": 500372317.7999747,
+        "cost_of_constraint": 241112201.85000896
+      },
+      "test": {
+        "acceptance_rate": 0.900507300575591,
+        "bad_rate_accepted": 0.05600996695736959,
+        "realised_profit": 496299136.725,
+        "profit_per_application": 8069.642234805373
+      }
+    },
+    "legacy | sans contrainte": {
+      "validation": {
+        "acceptance_rate": 0.55999804884394,
+        "cutoff_pd": 0.08437197324260545,
+        "cutoff_score": null,
+        "bad_rate_accepted": 0.05650242443599199,
+        "realised_profit": 312283317.1500074,
+        "cost_of_constraint": 0.0
+      },
+      "test": {
+        "acceptance_rate": 0.5591525478846217,
+        "bad_rate_accepted": 0.05923405740207625,
+        "realised_profit": 271088392.0500001,
+        "profit_per_application": 4407.797991122241
+      }
+    },
+    "legacy | principal (>= 80 %)": {
+      "validation": {
+        "acceptance_rate": 0.8000065038535332,
+        "cutoff_pd": 0.1078771656317022,
+        "cutoff_score": null,
+        "bad_rate_accepted": 0.06861509694727856,
+        "realised_profit": 227819481.30001003,
+        "cost_of_constraint": 84463835.8499974
+      },
+      "test": {
+        "acceptance_rate": 0.7999739845858671,
+        "bad_rate_accepted": 0.06939024390243903,
+        "realised_profit": 199395998.77500004,
+        "profit_per_application": 3242.105927856005
+      }
+    },
+    "legacy | sensibilit\u00e9 (>= 70%)": {
+      "validation": {
+        "acceptance_rate": 0.7199928457611134,
+        "cutoff_pd": 0.09903704367079706,
+        "cutoff_score": null,
+        "bad_rate_accepted": 0.06485851719699194,
+        "realised_profit": 273615802.20000845,
+        "cost_of_constraint": 38667514.949998975
+      },
+      "test": {
+        "acceptance_rate": 0.7185782576176385,
+        "bad_rate_accepted": 0.06496356971534598,
+        "realised_profit": 255733688.925,
+        "profit_per_application": 4158.136140694612
+      }
+    },
+    "legacy | sensibilit\u00e9 (>= 90%)": {
+      "validation": {
+        "acceptance_rate": 0.9000032519267666,
+        "cutoff_pd": 0.12135330278749856,
+        "cutoff_score": null,
+        "bad_rate_accepted": 0.07450498626969215,
+        "realised_profit": 143577819.90001103,
+        "cost_of_constraint": 168705497.2499964
+      },
+      "test": {
+        "acceptance_rate": 0.8995154629117752,
+        "bad_rate_accepted": 0.0747261487292578,
+        "realised_profit": 127279754.77500007,
+        "profit_per_application": 2069.5222070013992
+      }
+    }
+  },
+  "swap_sets": {
+    "champion_vs_legacy": [
+      {
+        "cell": "accept\u00e9 par les deux",
+        "n": 41764,
+        "share": 0.6790673474033365,
+        "defaults": 1930,
+        "bad_rate": 0.04621204865434345
+      },
+      {
+        "cell": "swap-in (nouveau seul)",
+        "n": 7438,
+        "share": 0.12093915645019675,
+        "defaults": 470,
+        "bad_rate": 0.06318902930895402
+      },
+      {
+        "cell": "swap-out (ancien seul)",
+        "n": 7438,
+        "share": 0.12093915645019675,
+        "defaults": 1484,
+        "bad_rate": 0.19951599892444205
+      },
+      {
+        "cell": "refus\u00e9 par les deux",
+        "n": 4862,
+        "share": 0.07905433969627004,
+        "defaults": 1081,
+        "bad_rate": 0.22233648704236939
+      }
+    ],
+    "challenger_vs_champion": [
+      {
+        "cell": "accept\u00e9 par les deux",
+        "n": 46067,
+        "share": 0.7490325517869337,
+        "defaults": 1904,
+        "bad_rate": 0.041331104695335054
+      },
+      {
+        "cell": "swap-in (nouveau seul)",
+        "n": 3135,
+        "share": 0.05097395206659946,
+        "defaults": 293,
+        "bad_rate": 0.09346092503987241
+      },
+      {
+        "cell": "swap-out (ancien seul)",
+        "n": 3135,
+        "share": 0.05097395206659946,
+        "defaults": 496,
+        "bad_rate": 0.15821371610845295
+      },
+      {
+        "cell": "refus\u00e9 par les deux",
+        "n": 9165,
+        "share": 0.1490195440798673,
+        "defaults": 2272,
+        "bad_rate": 0.24789961811238406
+      }
+    ]
+  },
+  "reject_inference": [
+    {
+      "method": "oracle (toutes les issues)",
+      "gini_all": 0.5046069181121238,
+      "gini_rejected_zone": 0.4509565330865779,
+      "observed_rate_rejected_zone": 0.1262842812070221,
+      "mean_pd_rejected_zone": 0.12773350452042703,
+      "pd_to_observed_rejected_zone": 1.0114758804465076,
+      "pd_to_observed_all": 1.0017185125511185
+    },
+    {
+      "method": "accept\u00e9s seuls",
+      "gini_all": 0.5046110077972805,
+      "gini_rejected_zone": 0.4487602913611881,
+      "observed_rate_rejected_zone": 0.1262842812070221,
+      "mean_pd_rejected_zone": 0.12869598775443894,
+      "pd_to_observed_rejected_zone": 1.019097440507764,
+      "pd_to_observed_all": 1.0040913837000296
+    },
+    {
+      "method": "augmentation (1/P(acceptation))",
+      "gini_all": 0.5041607861856847,
+      "gini_rejected_zone": 0.4494089733551616,
+      "observed_rate_rejected_zone": 0.1262842812070221,
+      "mean_pd_rejected_zone": 0.1314693677218938,
+      "pd_to_observed_rejected_zone": 1.0410588433121903,
+      "pd_to_observed_all": 1.0143046868725516
+    },
+    {
+      "method": "parcelling (facteur 1)",
+      "gini_all": 0.5046218874997794,
+      "gini_rejected_zone": 0.44916791230692543,
+      "observed_rate_rejected_zone": 0.1262842812070221,
+      "mean_pd_rejected_zone": 0.1252751394529091,
+      "pd_to_observed_rejected_zone": 0.9920089678266556,
+      "pd_to_observed_all": 0.9932280341362664
+    },
+    {
+      "method": "parcelling (facteur 1.5)",
+      "gini_all": 0.5007917762273906,
+      "gini_rejected_zone": 0.4468166180273805,
+      "observed_rate_rejected_zone": 0.1262842812070221,
+      "mean_pd_rejected_zone": 0.15691211759061516,
+      "pd_to_observed_rejected_zone": 1.2425308683777028,
+      "pd_to_observed_all": 1.1448448255500547
+    },
+    {
+      "method": "parcelling (facteur 2)",
+      "gini_all": 0.49461377955645824,
+      "gini_rejected_zone": 0.4437063136166275,
+      "observed_rate_rejected_zone": 0.1262842812070221,
+      "mean_pd_rejected_zone": 0.1890744869896006,
+      "pd_to_observed_rejected_zone": 1.497213154182225,
+      "pd_to_observed_all": 1.2985868340783442
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Catalogue des motifs (reason codes), Phase 9. Un code par variable, un libellé
+# compréhensible par le client (RGPD art. 22, CCD2 art. 18) : jamais le nom technique,
+# jamais de jugement, toujours un élément factuel du dossier.
+# Les variables sans libellé déclenchent une erreur de test : le catalogue doit être complet.
+
+reason_codes:
+  EXT_SOURCE_1: {code: R01, label: "Évaluation de solvabilité externe défavorable (source 1)"}
+  EXT_SOURCE_2: {code: R02, label: "Évaluation de solvabilité externe défavorable (source 2)"}
+  EXT_SOURCE_3: {code: R03, label: "Évaluation de solvabilité externe défavorable (source 3)"}
+  INST_DPD_MAX_12M: {code: R10, label: "Retards de paiement sur vos crédits au cours des 12 derniers mois"}
+  INST_LATE_SHARE: {code: R11, label: "Part élevée d'échéances payées en retard sur vos crédits précédents"}
+  CC_UTIL_MEAN_12M: {code: R12, label: "Utilisation élevée de votre crédit renouvelable sur les 12 derniers mois"}
+  PREV_REFUSED_SHARE: {code: R13, label: "Demandes de crédit précédemment refusées"}
+  PREV_ASKED_GRANTED_RATIO: {code: R14, label: "Conditions de vos crédits précédents (frais ou assurances financés)"}
+  PREV_AMT_CREDIT_MEAN: {code: R15, label: "Historique de crédit limité auprès de notre établissement"}
+  BUR_DEBT_RATIO_ACTIVE: {code: R20, label: "Encours restant élevé sur vos crédits en cours dans d'autres établissements"}
+  BUR_ACTIVE_SHARE: {code: R21, label: "Nombre élevé de crédits en cours dans d'autres établissements"}
+  APP_GOODS_CREDIT: {code: R30, label: "Part du crédit finançant des frais ou assurances au-delà du prix du bien"}
+  APP_ANNUITY_CREDIT: {code: R31, label: "Durée du crédit demandé"}
+  DAYS_EMPLOYED: {code: R40, label: "Ancienneté dans l'emploi actuel"}
+  OCCUPATION_TYPE: {code: R41, label: "Catégorie professionnelle"}
+  NAME_INCOME_TYPE: {code: R42, label: "Nature des revenus"}
+  NAME_EDUCATION_TYPE: {code: R43, label: "Niveau de formation"}
+  OWN_CAR_AGE: {code: R44, label: "Ancienneté du véhicule déclaré"}
