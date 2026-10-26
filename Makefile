@@ -8,7 +8,7 @@ export PYTHONIOENCODING := utf-8
 .PHONY: help install lint format typecheck test test-all ci \
         data data-download data-convert data-schemas data-validate data-quality \
         features eda split shift select scorecard challenger evaluate decide audit \
-        bundle monitor evidently api app models mlflow-ui clean
+        bundle monitor evidently notebook api app models mlflow-ui clean
 
 help: ## Liste les cibles disponibles
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -93,6 +93,9 @@ monitor: ## Phase 11 : dérive et backtesting simulés
 
 evidently: ## Rapport de dérive Evidently (environnement isolé : Evidently 0.7 exige pandas < 3)
 	$(UV) run --isolated --no-project --python 3.11 --with "evidently==0.7.23" --with "pandas<3" --with pyarrow python scripts/evidently_report.py
+
+notebook: ## Notebook de présentation des résultats (généré et exécuté)
+	$(RUN) python scripts/build_presentation_notebook.py
 
 models: select scorecard challenger evaluate decide audit bundle monitor ## Phases 4 à 11
 

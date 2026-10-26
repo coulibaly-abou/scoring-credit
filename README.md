@@ -63,6 +63,8 @@ Chaque exécution est tracée dans MLflow : commit git, empreinte des données, 
 | 11. Monitoring | Seuils vert / orange / rouge, recalibrage vs refonte, gouvernance | [11_monitoring](docs/11_monitoring.md) |
 | 12. Synthèse | Fiche modèle, synthèse pour comité, Q&A | [MODEL_CARD](docs/MODEL_CARD.md), [12_synthese](docs/12_synthese.md) |
 
+Pour un aperçu rapide sans rien installer : le [notebook de présentation](notebooks/00_presentation_resultats.ipynb) relit tous les rapports et affiche les résultats phase par phase.
+
 ## Reproduire
 
 Prérequis : [uv](https://docs.astral.sh/uv/), git et `make` (sous Windows : Git Bash + `winget install ezwinports.make`).
