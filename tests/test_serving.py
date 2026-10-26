@@ -259,3 +259,26 @@ def test_drift_and_backtest(service: ScoringService) -> None:
     assert "refonte" in recommendation(shifted, None)
     backtest = backtest_report(service, _population(5000, 13), thresholds)
     assert backtest["indicators"]["gini"]["status"] == GREEN
+
+
+def test_streamlit_demo_renders(bundle: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # La démo s'exécute de bout en bout sur un bundle et affiche décision, score et points.
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("SCORING_BUNDLE", str(bundle))
+    script = Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"
+    app = AppTest.from_file(str(script), default_timeout=60).run()
+    assert not app.exception
+    metrics = {m.label: m.value for m in app.metric}
+    assert {"Score", "PD à 12 mois", "Classe de risque"} <= set(metrics)
+    assert len(app.dataframe) == 1  # détail des points par critère
+
+    # Un dossier dégradé (scores externes faibles, retards) fait baisser le score affiché.
+    before = int(metrics["Score"])
+    sliders = {s.label: s for s in app.slider}
+    sliders["Score externe 2"].set_value(0.05)
+    sliders["Score externe 3"].set_value(0.05)
+    sliders["Retard max. 12 mois (jours)"].set_value(45.0)
+    app.run()
+    assert not app.exception
+    assert int(next(m.value for m in app.metric if m.label == "Score")) < before

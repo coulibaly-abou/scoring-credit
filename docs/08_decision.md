@@ -21,6 +21,9 @@
 
 ## 2. Scénarios (D9)
 
+> **Décision du 2026-10-26 : le seuil de 80 % d'acceptation est confirmé.** Le cut-off de production est une PD de **11,90 %** (score 545), figé dans le bundle. Sur le test, il donne 80,2 % d'acceptation et 4,90 % de défaut parmi les acceptés. **Condition associée** : la contrainte n'est rentable qu'avec une marge nette d'au moins 5 % (§3). Un recalcul du cut-off est requis si la finance révise la marge ou la LGD.
+
+
 Valeurs mesurées sur le test, cut-off fixé sur la validation :
 
 | Modèle | Scénario | Acceptation | Cut-off PD (score) | Défaut des acceptés | Profit (G UM) | Coût de la contrainte (G UM, validation) |

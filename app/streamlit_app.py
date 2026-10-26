@@ -112,13 +112,17 @@ with right:
             st.markdown(
                 f"- `{r['code']}` {r['label']} — {r['points_lost']:.0f} points en dessous du maximum"
             )
+        if result["reason_codes_actionable"]:
+            st.markdown("**Leviers d'amélioration** (hors scores externes, le client peut agir)")
+            for r in result["reason_codes_actionable"]:
+                st.markdown(f"- `{r['code']}` {r['label']} — {r['points_lost']:.0f} points")
     else:
         st.success("Demande sous le seuil de risque : aucun motif défavorable à communiquer.")
 
     st.markdown("**Détail des points par critère**")
     [points] = service.points([application])
     detail = pd.DataFrame({"Critère": list(points), "Points": list(points.values())})
-    st.dataframe(detail.sort_values("Points"), hide_index=True, use_container_width=True)
+    st.dataframe(detail.sort_values("Points"), hide_index=True, width="stretch")
     st.caption(
         "Le score est la somme des points ; 20 points de plus divisent environ par deux "
         "la cote de défaut. Décision automatique uniquement en acceptation : tout refus "

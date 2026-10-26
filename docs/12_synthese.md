@@ -23,7 +23,7 @@
 Sous la contrainte des 80 %, le profit est inférieur de 14 % à l'optimum (65 % d'acceptation) : c'est le prix du volume commercial.
 
 **Ce qui demande une décision du comité** :
-1. **Contrainte d'acceptation de 80 %** : elle n'est rentable que si la marge nette dépasse 3 %. À vérifier avec la finance.
+1. **Contrainte d'acceptation de 80 %** : **confirmée le 2026-10-26**. Elle n'est rentable que si la marge nette dépasse 3 % : la condition reste à vérifier avec la finance.
 2. **Scores externes** : ils portent la moitié du score et le premier motif de tous les refus. Il faut un contrat de données avec le fournisseur, et ses propres motifs.
 3. **Moins de 30 ans** : ils sont acceptés à 62 %, contre 89 % pour les 50 ans et plus (DI 0,70). Leur risque est réellement le double, mais surestimé de 7 %. Proposition : surveillance dédiée, sans utiliser l'âge.
 4. **`OCCUPATION_TYPE`** : la retirer en v1.1 (−0,24 pt de Gini, meilleure équité selon le sexe).

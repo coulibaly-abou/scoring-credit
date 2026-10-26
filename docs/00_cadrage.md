@@ -218,7 +218,7 @@ La courbe est croisée avec les sensibilités LGD × marge de la section 6.1.
 | D6 | Baseline legacy | Logistique sur 5 variables brutes |
 | D7 | `CODE_GENDER` | Exclu, conservé pour l'audit |
 | D8 | German Credit | Non utilisé (voir ci-dessous) |
-| D9 | Taux d'acceptation | Courbe profit vs acceptation ; scénario principal ≥ 80 %, sensibilités 70 % et 90 % (section 6.4) |
+| D9 | Taux d'acceptation | Courbe profit vs acceptation ; scénario principal ≥ 80 %, sensibilités 70 % et 90 % (section 6.4). **Seuil de 80 % confirmé le 2026-10-26 après la Phase 8** (cut-off PD 11,90 %, score 545) |
 
 D1 à D9 sont validées.
 

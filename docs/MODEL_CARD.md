@@ -5,7 +5,7 @@
 | Version | `pd-octroi-champion-20261026-04f5b312` (Model Registry MLflow, version 1) |
 | Type | Scorecard logistique sur WOE, 18 variables, grille de points entiers |
 | Propriétaire | Risques de crédit, octroi |
-| Statut | Proposé pour validation interne |
+| Statut | Proposé pour validation interne ; seuil de 80 % d'acceptation confirmé le 2026-10-26 |
 | Date | 2026-10-26 |
 
 ## Usage prévu
