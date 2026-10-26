@@ -2,6 +2,7 @@
 UV ?= uv
 RUN := $(UV) run
 export PYTHONHASHSEED := 0
+export PYTHONIOENCODING := utf-8
 
 .DEFAULT_GOAL := help
 .PHONY: help install lint format typecheck test test-all ci \

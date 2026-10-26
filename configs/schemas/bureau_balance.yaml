@@ -1,0 +1,4 @@
+columns:
+  SK_ID_BUREAU: Int64
+  MONTHS_BALANCE: Int64
+  STATUS: String

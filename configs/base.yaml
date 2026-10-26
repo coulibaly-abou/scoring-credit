@@ -12,7 +12,12 @@ paths:
   schemas: configs/schemas
 
 kaggle:
-  competition: home-credit-default-risk
+  # Source officielle : la compétition (exige d'accepter ses règles). Choix du projet :
+  # copie publique en dataset, acceptée uniquement parce que les 10 fichiers ont
+  # exactement les tailles officielles (vérifiées à chaque téléchargement, cf. `bytes`).
+  official_competition: home-credit-default-risk
+  source: dataset
+  ref: dwiwahyuef/home-credit-indonesia-default-risk
 
 mlflow:
   # SQLite : pas de serveur à lancer, et le Model Registry (Phase 10) est supporté.
@@ -23,35 +28,45 @@ mlflow:
 logging:
   level: INFO
 
-# Contrat des tables brutes. `key` = clé primaire attendue (unicité + non-nullité testées).
+# Contrat des tables brutes. `bytes` = taille officielle (kaggle competitions files).
+# `key` = clé primaire attendue (unicité + non-nullité testées).
 # Une clé vide signifie qu'aucune unicité n'est garantie a priori ; elle sera établie en Phase 2.
 tables:
   application_train:
     file: application_train.csv
+    bytes: 166133370
     key: [SK_ID_CURR]
     target: TARGET
   application_test:
     file: application_test.csv
+    bytes: 26567651
     key: [SK_ID_CURR]
   bureau:
     file: bureau.csv
+    bytes: 170016717
     key: [SK_ID_BUREAU]
   bureau_balance:
     file: bureau_balance.csv
+    bytes: 375592889
     key: [SK_ID_BUREAU, MONTHS_BALANCE]
   previous_application:
     file: previous_application.csv
+    bytes: 404973293
     key: [SK_ID_PREV]
   installments_payments:
     file: installments_payments.csv
+    bytes: 723118349
     key: []
   credit_card_balance:
     file: credit_card_balance.csv
+    bytes: 424582605
     key: []
   pos_cash_balance:
     file: POS_CASH_balance.csv
+    bytes: 392703158
     key: []
   columns_description:
     file: HomeCredit_columns_description.csv
+    bytes: 37383
     key: []
     encoding: latin1

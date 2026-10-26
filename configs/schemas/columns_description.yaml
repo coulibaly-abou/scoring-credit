@@ -1,0 +1,7 @@
+columns:
+  ? ''
+  : Int64
+  Table: String
+  Row: String
+  Description: String
+  Special: String

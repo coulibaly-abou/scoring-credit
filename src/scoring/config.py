@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -41,9 +41,15 @@ class PathsConfig(_Strict):
 
 
 class KaggleConfig(_Strict):
-    """Source des données."""
+    """Source des données.
 
-    competition: str
+    ``official_competition`` reste la référence d'origine. Quand ``source`` est un
+    dataset tiers, les tailles officielles (``TableConfig.bytes``) sont vérifiées.
+    """
+
+    source: Literal["competition", "dataset"]
+    ref: str
+    official_competition: str
 
 
 class MlflowConfig(_Strict):
@@ -64,6 +70,7 @@ class TableConfig(_Strict):
     """Contrat minimal d'une table brute."""
 
     file: str
+    bytes: int | None = Field(default=None, gt=0)
     key: list[str] = Field(default_factory=list)
     target: str | None = None
     encoding: str = "utf8"

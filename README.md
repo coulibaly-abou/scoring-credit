@@ -20,7 +20,7 @@ Sans `make`, chaque cible correspond à une commande `uv run ...` visible dans l
 
 Les données ne sont pas versionnées (licence Kaggle, ~2,7 Go décompressées).
 
-1. **Accepter les règles de la compétition** : connecté à Kaggle, ouvrir la page de la compétition, onglet *Data* ou *Rules*, puis *I Understand and Accept*. Sans cette étape, l'API renvoie `403 Forbidden`.
+1. **Source** : par défaut, une copie publique en dataset, dont les tailles de fichiers sont vérifiées contre la source officielle (voir `kaggle:` dans [configs/base.yaml](configs/base.yaml) et la décision A11). Pour utiliser la compétition officielle, mettre `source: competition` et `ref: home-credit-default-risk`, après avoir accepté ses règles sur kaggle.com (sinon `403`).
 2. **S'authentifier** (client `kaggle` ≥ 2, une seule méthode suffit) :
    - **OAuth (recommandé, aucun secret à manipuler)** : `uv run kaggle auth login`, puis valider dans le navigateur.
    - **Jeton d'API** : *kaggle.com → Settings → API → Generate New Token*, puis au choix :
@@ -31,7 +31,7 @@ Les données ne sont pas versionnées (licence Kaggle, ~2,7 Go décompressées).
 3. **Télécharger, convertir, contrôler** :
 
 ```bash
-make data-download   # ~690 Mo zip -> data/raw/*.csv + data/raw/MANIFEST.json (SHA-256)
+make data-download   # ~720 Mo zip -> data/raw/*.csv, tailles vérifiées, MANIFEST.json (SHA-256)
 make data-convert    # data/raw/*.csv -> data/interim/<table>.parquet (zstd, lecture en flux)
 make data-schemas    # première fois uniquement : fige configs/schemas/*.yaml, à committer
 make data-validate   # schéma, unicité des clés, cible binaire ; code retour ≠ 0 si écart

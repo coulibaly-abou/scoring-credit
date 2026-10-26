@@ -12,9 +12,10 @@ import pytest
 from scoring.data.download import (
     MANIFEST_NAME,
     build_manifest,
-    download_competition,
+    download_kaggle,
     safe_extract,
     sha256_file,
+    verify_sizes,
 )
 
 
@@ -68,7 +69,14 @@ class _FakeApi:
             raise SystemExit(1)
 
     def competition_download_files(self, competition: str, path: str, **_: object) -> None:
-        with zipfile.ZipFile(Path(path) / f"{competition}.zip", "w") as zf:
+        self._write_zip(Path(path) / f"{competition}.zip")
+
+    def dataset_download_files(self, dataset: str, path: str, **_: object) -> None:
+        self._write_zip(Path(path) / f"{dataset.split('/')[-1]}.zip")
+
+    @staticmethod
+    def _write_zip(archive: Path) -> None:
+        with zipfile.ZipFile(archive, "w") as zf:
             zf.writestr("application_train.csv", "SK_ID_CURR,TARGET\n1,0\n")
 
 
@@ -80,9 +88,24 @@ def fake_kaggle(monkeypatch: pytest.MonkeyPatch) -> type[_FakeApi]:
     return _FakeApi
 
 
-def test_download_competition(tmp_path: Path, fake_kaggle: type[_FakeApi]) -> None:
-    files = download_competition("home-credit-default-risk", tmp_path / "raw")
+@pytest.mark.parametrize(
+    ("source", "ref"),
+    [("competition", "home-credit-default-risk"), ("dataset", "owner/home-credit-copy")],
+)
+def test_download_kaggle(
+    tmp_path: Path, fake_kaggle: type[_FakeApi], source: str, ref: str
+) -> None:
+    files = download_kaggle(source, ref, tmp_path / "raw")  # type: ignore[arg-type]
     assert [p.name for p in files] == ["application_train.csv"]
+
+
+def test_verify_sizes(tmp_path: Path) -> None:
+    (tmp_path / "a.csv").write_bytes(b"12345")
+    verify_sizes(tmp_path, {"a.csv": 5})
+    with pytest.raises(ValueError, match="4 attendus"):
+        verify_sizes(tmp_path, {"a.csv": 4})
+    with pytest.raises(ValueError, match="absent"):
+        verify_sizes(tmp_path, {"b.csv": 1})
 
 
 def test_download_without_credentials_raises_clear_error(
@@ -90,4 +113,19 @@ def test_download_without_credentials_raises_clear_error(
 ) -> None:
     monkeypatch.setattr(fake_kaggle, "authenticated", False)
     with pytest.raises(RuntimeError, match="Identifiants Kaggle"):
-        download_competition("home-credit-default-risk", tmp_path / "raw")
+        download_kaggle("competition", "home-credit-default-risk", tmp_path / "raw")
+
+
+def test_download_forbidden_explains_rules(
+    tmp_path: Path, fake_kaggle: type[_FakeApi], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import requests
+
+    def _forbidden(self: _FakeApi, competition: str, path: str, **_: object) -> None:
+        response = requests.Response()
+        response.status_code = 403
+        raise requests.HTTPError("403 Forbidden", response=response)
+
+    monkeypatch.setattr(fake_kaggle, "competition_download_files", _forbidden)
+    with pytest.raises(PermissionError, match="accepter"):
+        download_kaggle("competition", "home-credit-default-risk", tmp_path / "raw")

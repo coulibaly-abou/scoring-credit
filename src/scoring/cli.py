@@ -11,7 +11,7 @@ import polars as pl
 
 from scoring.config import Config, load_config
 from scoring.data.convert import convert_all
-from scoring.data.download import build_manifest, download_competition
+from scoring.data.download import build_manifest, download_kaggle, verify_sizes
 from scoring.data.schema import read_schema, snapshot_schema, validate_table, write_schema
 from scoring.logging_utils import setup_logging
 from scoring.reproducibility import set_global_seed
@@ -20,7 +20,10 @@ logger = logging.getLogger("scoring.cli")
 
 
 def _cmd_download(cfg: Config, args: argparse.Namespace) -> int:
-    download_competition(cfg.kaggle.competition, cfg.paths.raw, force=args.force)
+    download_kaggle(cfg.kaggle.source, cfg.kaggle.ref, cfg.paths.raw, force=args.force)
+    verify_sizes(
+        cfg.paths.raw, {t.file: t.bytes for t in cfg.tables.values() if t.bytes is not None}
+    )
     build_manifest(cfg.paths.raw)
     return 0
 
