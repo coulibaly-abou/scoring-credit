@@ -139,6 +139,6 @@ def build_manifest(raw_dir: Path, pattern: str = "*.csv") -> Path:
     if not entries:
         raise FileNotFoundError(f"Aucun fichier {pattern} dans {raw_dir}")
     manifest = raw_dir / MANIFEST_NAME
-    manifest.write_text(json.dumps(entries, indent=2, sort_keys=True), encoding="utf-8")
+    manifest.write_text(json.dumps(entries, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     logger.info("Manifeste écrit : %s (%d fichiers)", manifest, len(entries))
     return manifest

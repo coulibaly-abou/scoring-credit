@@ -1,0 +1,64 @@
+source,feature,description
+application,APP_CREDIT_INCOME,Montant du crédit / revenu annuel
+application,APP_ANNUITY_INCOME,Taux d'effort : annuité / revenu annuel
+application,APP_ANNUITY_CREDIT,Annuité / montant du crédit (inverse approché de la durée)
+application,APP_GOODS_CREDIT,Prix du bien / montant du crédit (< 1 = frais ou assurance financés)
+application,APP_AGE_YEARS,"Âge en années (variable sensible, D7)"
+application,APP_EMPLOYED_AGE,Ancienneté dans l'emploi / âge
+application,APP_INCOME_PER_PERSON,Revenu par membre du foyer
+bureau,BUR_N_CREDITS,Nombre de crédits déclarés au bureau
+bureau,BUR_N_ACTIVE,Nombre de crédits actifs au bureau
+bureau,BUR_ACTIVE_SHARE,Part des crédits bureau encore actifs
+bureau,BUR_N_CREDITS_12M,Crédits ouverts dans les 12 mois précédant la demande (recherche de crédit)
+bureau,BUR_DAYS_LAST_CREDIT,"Ancienneté (jours, négatif) du crédit bureau le plus récent"
+bureau,BUR_DAYS_FIRST_CREDIT,"Ancienneté (jours, négatif) du premier crédit bureau : profondeur d'historique"
+bureau,BUR_N_BAD_DEBT,Crédits bureau passés en perte ou cédés
+bureau,BUR_DEBT_ACTIVE,Encours restant dû sur les crédits actifs
+bureau,BUR_DEBT_RATIO_ACTIVE,Encours restant / montant initial des crédits actifs (avancement du remboursement)
+bureau,BUR_OVERDUE_AMT,Montant total en retard au bureau à la date de la demande
+bureau,BUR_MAX_DAYS_OVERDUE,Retard maximal en jours sur un crédit bureau à la date de la demande
+bureau,BUR_N_PROLONGATIONS,Nombre total de prolongations de crédits bureau
+bureau,BUR_N_CREDIT_CARDS,Nombre de cartes de crédit déclarées au bureau
+bureau,BUR_REMAINING_DAYS_MAX,"Durée restante maximale (jours) des crédits actifs, date contractuelle prévue"
+bureau,BUR_BB_DPD_SHARE,Part moyenne des mois en retard (statut 1 à 5) sur l'historique bureau
+bureau,BUR_BB_DPD_SHARE_12M,Part moyenne des mois en retard sur les 12 derniers mois
+bureau,BUR_BB_WORST_STATUS,"Pire statut de retard observé au bureau (0 = jamais, 5 = 120 jours et plus ou perte)"
+previous_application,PREV_N,Nombre de demandes antérieures
+previous_application,PREV_N_APPROVED,Demandes antérieures accordées
+previous_application,PREV_N_REFUSED,Demandes antérieures refusées
+previous_application,PREV_REFUSED_SHARE,Taux de refus historique du client
+previous_application,PREV_N_12M,Demandes déposées dans les 12 derniers mois
+previous_application,PREV_N_REFUSED_12M,Refus dans les 12 derniers mois
+previous_application,PREV_DAYS_LAST_DECISION,"Ancienneté (jours, négatif) de la dernière décision"
+previous_application,PREV_ASKED_GRANTED_RATIO,Montant demandé / montant accordé (moyenne des accords ; > 1 = accord réduit)
+previous_application,PREV_AMT_CREDIT_MEAN,Montant moyen des crédits antérieurs accordés
+previous_application,PREV_CNT_PAYMENT_MEAN,Nombre moyen d'échéances des crédits antérieurs accordés
+previous_application,PREV_DOWN_PAYMENT_RATE_MEAN,Taux d'apport moyen des crédits antérieurs accordés
+previous_application,PREV_N_RUNNING,Crédits antérieurs dont l'échéance finale prévue est postérieure à la demande
+installments_payments,INST_N,Nombre d'échéances observées
+installments_payments,INST_LATE_SHARE,Part des échéances payées en retard
+installments_payments,INST_LATE_SHARE_12M,"Part des échéances en retard, 12 mois"
+installments_payments,INST_LATE_TREND,Tendance du retard : part 12 mois - part historique (> 0 = dégradation récente)
+installments_payments,INST_LATE30_SHARE,Part des échéances payées avec plus de 30 jours de retard
+installments_payments,INST_DPD_MEAN,Retard moyen par échéance (jours)
+installments_payments,INST_DPD_MAX,Retard maximal sur une échéance (jours)
+installments_payments,INST_DPD_MAX_12M,"Retard maximal sur une échéance, 12 mois"
+installments_payments,INST_UNDERPAID_SHARE,Part des échéances payées à moins de 99 % du montant dû
+installments_payments,INST_PAID_RATIO_MEAN,"Montant payé / montant dû, moyenne par échéance"
+pos_cash_balance,POS_N_MONTHS,Nombre de mois d'historique POS/cash
+pos_cash_balance,POS_N_LOANS,Nombre de crédits POS/cash
+pos_cash_balance,POS_DPD_SHARE,Part des mois en retard (au-delà de la tolérance)
+pos_cash_balance,POS_DPD_SHARE_12M,"Part des mois en retard, 12 mois"
+pos_cash_balance,POS_DPD_MAX,"Retard maximal (jours, hors tolérance)"
+pos_cash_balance,POS_N_ACTIVE,Crédits POS/cash encore actifs au dernier mois observé
+pos_cash_balance,POS_REMAINING_INSTALMENTS,Échéances restant dues sur les crédits POS/cash actifs
+credit_card_balance,CC_N_MONTHS,Nombre de mois d'historique carte
+credit_card_balance,CC_UTIL_MEAN,Taux d'utilisation moyen (solde / plafond)
+credit_card_balance,CC_UTIL_MAX,Taux d'utilisation maximal
+credit_card_balance,CC_UTIL_MEAN_12M,"Taux d'utilisation moyen, 12 mois"
+credit_card_balance,CC_UTIL_TREND,Tendance d'utilisation : 12 mois - historique (> 0 = tension croissante)
+credit_card_balance,CC_DPD_SHARE,Part des mois en retard sur la carte
+credit_card_balance,CC_DPD_MAX,Retard maximal sur la carte (jours)
+credit_card_balance,CC_ATM_DRAWINGS_MEAN,Retraits d'espèces mensuels moyens à crédit (signal de tension de trésorerie)
+credit_card_balance,CC_PAYMENT_MIN_RATIO,"Paiement / minimum exigé, moyenne mensuelle (proche de 1 = paie le minimum)"
+application,DAYS_EMPLOYED_ANOM,Indicateur DAYS_EMPLOYED = 365243

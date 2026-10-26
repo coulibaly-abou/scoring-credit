@@ -38,6 +38,7 @@ class PathsConfig(_Strict):
     processed: Path
     logs: Path
     schemas: Path
+    reports: Path
 
 
 class KaggleConfig(_Strict):

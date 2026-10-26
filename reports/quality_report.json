@@ -1,0 +1,257 @@
+{
+  "completeness": {
+    "application_train": {
+      "n_rows": 307511,
+      "n_columns": 122,
+      "null_share": 0.24395941907129431,
+      "columns_over_50pct_null": [
+        "APARTMENTS_AVG",
+        "APARTMENTS_MEDI",
+        "APARTMENTS_MODE",
+        "BASEMENTAREA_AVG",
+        "BASEMENTAREA_MEDI",
+        "BASEMENTAREA_MODE",
+        "COMMONAREA_AVG",
+        "COMMONAREA_MEDI",
+        "COMMONAREA_MODE",
+        "ELEVATORS_AVG",
+        "ELEVATORS_MEDI",
+        "ELEVATORS_MODE",
+        "ENTRANCES_AVG",
+        "ENTRANCES_MEDI",
+        "ENTRANCES_MODE",
+        "EXT_SOURCE_1",
+        "FLOORSMIN_AVG",
+        "FLOORSMIN_MEDI",
+        "FLOORSMIN_MODE",
+        "FONDKAPREMONT_MODE",
+        "HOUSETYPE_MODE",
+        "LANDAREA_AVG",
+        "LANDAREA_MEDI",
+        "LANDAREA_MODE",
+        "LIVINGAPARTMENTS_AVG",
+        "LIVINGAPARTMENTS_MEDI",
+        "LIVINGAPARTMENTS_MODE",
+        "LIVINGAREA_AVG",
+        "LIVINGAREA_MEDI",
+        "LIVINGAREA_MODE",
+        "NONLIVINGAPARTMENTS_AVG",
+        "NONLIVINGAPARTMENTS_MEDI",
+        "NONLIVINGAPARTMENTS_MODE",
+        "NONLIVINGAREA_AVG",
+        "NONLIVINGAREA_MEDI",
+        "NONLIVINGAREA_MODE",
+        "OWN_CAR_AGE",
+        "WALLSMATERIAL_MODE",
+        "YEARS_BUILD_AVG",
+        "YEARS_BUILD_MEDI",
+        "YEARS_BUILD_MODE"
+      ]
+    },
+    "application_test": {
+      "n_rows": 48744,
+      "n_columns": 121,
+      "null_share": 0.23811686761532336,
+      "columns_over_50pct_null": [
+        "BASEMENTAREA_AVG",
+        "BASEMENTAREA_MEDI",
+        "BASEMENTAREA_MODE",
+        "COMMONAREA_AVG",
+        "COMMONAREA_MEDI",
+        "COMMONAREA_MODE",
+        "ELEVATORS_AVG",
+        "ELEVATORS_MEDI",
+        "ELEVATORS_MODE",
+        "FLOORSMIN_AVG",
+        "FLOORSMIN_MEDI",
+        "FLOORSMIN_MODE",
+        "FONDKAPREMONT_MODE",
+        "LANDAREA_AVG",
+        "LANDAREA_MEDI",
+        "LANDAREA_MODE",
+        "LIVINGAPARTMENTS_AVG",
+        "LIVINGAPARTMENTS_MEDI",
+        "LIVINGAPARTMENTS_MODE",
+        "NONLIVINGAPARTMENTS_AVG",
+        "NONLIVINGAPARTMENTS_MEDI",
+        "NONLIVINGAPARTMENTS_MODE",
+        "NONLIVINGAREA_AVG",
+        "NONLIVINGAREA_MEDI",
+        "NONLIVINGAREA_MODE",
+        "OWN_CAR_AGE",
+        "YEARS_BUILD_AVG",
+        "YEARS_BUILD_MEDI",
+        "YEARS_BUILD_MODE"
+      ]
+    },
+    "bureau": {
+      "n_rows": 1716428,
+      "n_columns": 17,
+      "null_share": 0.13502552290879322,
+      "columns_over_50pct_null": [
+        "AMT_ANNUITY",
+        "AMT_CREDIT_MAX_OVERDUE"
+      ]
+    },
+    "bureau_balance": {
+      "n_rows": 27299925,
+      "n_columns": 3,
+      "null_share": 0.0,
+      "columns_over_50pct_null": []
+    },
+    "previous_application": {
+      "n_rows": 1670214,
+      "n_columns": 37,
+      "null_share": 0.1797687747344498,
+      "columns_over_50pct_null": [
+        "AMT_DOWN_PAYMENT",
+        "RATE_DOWN_PAYMENT",
+        "RATE_INTEREST_PRIMARY",
+        "RATE_INTEREST_PRIVILEGED"
+      ]
+    },
+    "installments_payments": {
+      "n_rows": 13605401,
+      "n_columns": 8,
+      "null_share": 5.337953655316738e-05,
+      "columns_over_50pct_null": []
+    },
+    "credit_card_balance": {
+      "n_rows": 3840312,
+      "n_columns": 23,
+      "null_share": 0.06654074392687478,
+      "columns_over_50pct_null": []
+    },
+    "pos_cash_balance": {
+      "n_rows": 10001358,
+      "n_columns": 8,
+      "null_share": 0.0006518864738168557,
+      "columns_over_50pct_null": []
+    }
+  },
+  "point_in_time_violations": {
+    "bureau": {
+      "DAYS_CREDIT": 0,
+      "DAYS_ENDDATE_FACT": 0,
+      "DAYS_CREDIT_UPDATE": 17
+    },
+    "bureau_balance": {
+      "MONTHS_BALANCE": 610965
+    },
+    "previous_application": {
+      "DAYS_DECISION": 0,
+      "DAYS_FIRST_DRAWING": 0,
+      "DAYS_FIRST_DUE": 0,
+      "DAYS_LAST_DUE": 0,
+      "DAYS_TERMINATION": 0
+    },
+    "installments_payments": {
+      "DAYS_INSTALMENT": 0,
+      "DAYS_ENTRY_PAYMENT": 0
+    },
+    "credit_card_balance": {
+      "MONTHS_BALANCE": 0
+    },
+    "pos_cash_balance": {
+      "MONTHS_BALANCE": 0
+    }
+  },
+  "sentinels": {
+    "previous_application": {
+      "DAYS_FIRST_DRAWING": 934444,
+      "DAYS_FIRST_DUE": 40645,
+      "DAYS_LAST_DUE_1ST_VERSION": 93864,
+      "DAYS_LAST_DUE": 211221,
+      "DAYS_TERMINATION": 225913
+    }
+  },
+  "referential_integrity": {
+    "bureau.SK_ID_CURR -> application": {
+      "n_rows": 1716428,
+      "orphans": 0,
+      "orphan_share": 0.0
+    },
+    "previous_application.SK_ID_CURR -> application": {
+      "n_rows": 1670214,
+      "orphans": 0,
+      "orphan_share": 0.0
+    },
+    "installments_payments.SK_ID_CURR -> application": {
+      "n_rows": 13605401,
+      "orphans": 0,
+      "orphan_share": 0.0
+    },
+    "pos_cash_balance.SK_ID_CURR -> application": {
+      "n_rows": 10001358,
+      "orphans": 0,
+      "orphan_share": 0.0
+    },
+    "credit_card_balance.SK_ID_CURR -> application": {
+      "n_rows": 3840312,
+      "orphans": 0,
+      "orphan_share": 0.0
+    },
+    "bureau_balance.SK_ID_BUREAU -> bureau": {
+      "n_rows": 27299925,
+      "orphans": 3120184,
+      "orphan_share": 0.11429276820357565
+    },
+    "installments_payments.SK_ID_PREV -> previous_application": {
+      "n_rows": 13605401,
+      "orphans": 1250826,
+      "orphan_share": 0.09193598924427145
+    },
+    "pos_cash_balance.SK_ID_PREV -> previous_application": {
+      "n_rows": 10001358,
+      "orphans": 340561,
+      "orphan_share": 0.034051475809585056
+    },
+    "credit_card_balance.SK_ID_PREV -> previous_application": {
+      "n_rows": 3840312,
+      "orphans": 1082816,
+      "orphan_share": 0.2819604240488794
+    }
+  },
+  "candidate_keys": {
+    "installments_payments": {
+      "key": [
+        "SK_ID_PREV",
+        "NUM_INSTALMENT_VERSION",
+        "NUM_INSTALMENT_NUMBER"
+      ],
+      "n_rows": 13605401,
+      "duplicates": 653483
+    },
+    "pos_cash_balance": {
+      "key": [
+        "SK_ID_PREV",
+        "MONTHS_BALANCE"
+      ],
+      "n_rows": 10001358,
+      "duplicates": 0
+    },
+    "credit_card_balance": {
+      "key": [
+        "SK_ID_PREV",
+        "MONTHS_BALANCE"
+      ],
+      "n_rows": 3840312,
+      "duplicates": 0
+    }
+  },
+  "application_train": {
+    "days_employed_sentinel": 55374.0,
+    "age_min": 20.503764544832308,
+    "age_max": 69.07323750855578,
+    "income_max": 117000000.0,
+    "income_p999": 900000.0,
+    "negative_amounts": 0.0,
+    "annuity_above_credit": 0.0,
+    "unknown_categories": {
+      "CODE_GENDER": 4,
+      "NAME_FAMILY_STATUS": 2,
+      "ORGANIZATION_TYPE": 55374
+    },
+    "duplicates_excluding_id": 0
+  }
+}

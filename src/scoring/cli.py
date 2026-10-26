@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
 from collections.abc import Sequence
@@ -12,7 +13,10 @@ import polars as pl
 from scoring.config import Config, load_config
 from scoring.data.convert import convert_all
 from scoring.data.download import build_manifest, download_kaggle, verify_sizes
+from scoring.data.quality import run_quality_checks
 from scoring.data.schema import read_schema, snapshot_schema, validate_table, write_schema
+from scoring.eda import categorical_profile, target_summary, univariate_numeric
+from scoring.features.build import build_features
 from scoring.logging_utils import setup_logging
 from scoring.reproducibility import set_global_seed
 
@@ -62,6 +66,32 @@ def _cmd_validate(cfg: Config, args: argparse.Namespace) -> int:
     return 1 if failed else 0
 
 
+def _cmd_quality(cfg: Config, args: argparse.Namespace) -> int:
+    tables = {t: pl.scan_parquet(cfg.paths.interim / f"{t}.parquet") for t in cfg.tables}
+    report = run_quality_checks(tables)
+    target = cfg.paths.reports / "quality_report.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    logger.info("Rapport qualité : %s", target)
+    return 0
+
+
+def _cmd_build(cfg: Config, args: argparse.Namespace) -> int:
+    build_features(cfg)
+    return 0
+
+
+def _cmd_eda(cfg: Config, args: argparse.Namespace) -> int:
+    df = pl.read_parquet(cfg.paths.processed / "features_train.parquet")
+    out = cfg.paths.reports / "eda"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "target_summary.json").write_text(json.dumps(target_summary(df), indent=2) + "\n")
+    univariate_numeric(df).write_csv(out / "univariate_numeric.csv")
+    categorical_profile(df).write_csv(out / "categorical_profile.csv")
+    logger.info("EDA écrite dans %s", out)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Construit le parseur d'arguments."""
     parser = argparse.ArgumentParser(prog="scoring", description=__doc__)
@@ -85,6 +115,14 @@ def build_parser() -> argparse.ArgumentParser:
         sub.set_defaults(func=func)
         if name == "snapshot-schemas":
             sub.add_argument("--overwrite", action="store_true")
+    commands.add_parser("quality", help="rapport qualité des tables brutes").set_defaults(
+        func=_cmd_quality
+    )
+    commands.add_parser("build", help="construire la table de modélisation").set_defaults(
+        func=_cmd_build
+    )
+    eda = groups.add_parser("eda", help="analyses exploratoires sur features_train")
+    eda.set_defaults(func=_cmd_eda)
     return parser
 
 

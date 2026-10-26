@@ -6,7 +6,8 @@ export PYTHONIOENCODING := utf-8
 
 .DEFAULT_GOAL := help
 .PHONY: help install lint format typecheck test test-all ci \
-        data data-download data-convert data-schemas data-validate mlflow-ui clean
+        data data-download data-convert data-schemas data-validate data-quality \
+        features eda mlflow-ui clean
 
 help: ## Liste les cibles disponibles
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -34,7 +35,7 @@ test-all: ## Tous les tests, y compris ceux sur données Kaggle réelles
 
 ci: lint typecheck test ## Reproduit la CI en local
 
-data: data-download data-convert data-validate ## Chaîne données complète
+data: data-download data-convert data-validate data-quality features ## Chaîne données complète
 
 data-download: ## Télécharge Home Credit et écrit data/raw/MANIFEST.json
 	$(RUN) scoring data download
@@ -47,6 +48,15 @@ data-schemas: ## Fige les contrats de schéma (une seule fois, puis commit)
 
 data-validate: ## Valide les Parquet contre leurs contrats
 	$(RUN) scoring data validate
+
+data-quality: ## Rapport qualité des tables brutes -> reports/quality_report.json
+	$(RUN) scoring data quality
+
+features: ## Table de modélisation -> data/processed/features_{train,test}.parquet
+	$(RUN) scoring data build
+
+eda: ## Analyses univariées et bivariées -> reports/eda/
+	$(RUN) scoring eda
 
 mlflow-ui: ## Interface MLflow sur http://127.0.0.1:5000
 	$(RUN) mlflow ui --backend-store-uri sqlite:///mlruns.db

@@ -10,6 +10,7 @@ paths:
   processed: data/processed
   logs: logs
   schemas: configs/schemas
+  reports: reports
 
 kaggle:
   # Source officielle : la compétition (exige d'accepter ses règles). Choix du projet :

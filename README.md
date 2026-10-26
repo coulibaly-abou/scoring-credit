@@ -49,9 +49,10 @@ make data-validate   # schéma, unicité des clés, cible binaire ; code retour 
 ```
 configs/            base.yaml (chemins, MLflow, contrats de tables), economics.yaml (LGD, marge, D9)
 configs/schemas/    contrats de schéma figés et versionnés
-src/scoring/        package : config, reproductibilité, logging, tracking MLflow, data/
+src/scoring/        package : config, reproductibilité, logging, tracking MLflow, data/, features/, eda
 tests/              pytest, uniquement sur données synthétiques (CI sans données réelles)
 notebooks/          exploration uniquement (voir notebooks/README.md)
-docs/               cadrage, architecture, puis dossier de modélisation
+docs/               cadrage, architecture, data & EDA, puis dossier de modélisation
+reports/            sorties agrégées versionnées : qualité, EDA, dictionnaire des variables
 data/{raw,interim,processed}/   non versionné
 ```

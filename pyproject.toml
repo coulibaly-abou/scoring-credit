@@ -67,7 +67,7 @@ strict = true
 mypy_path = "src"
 
 [[tool.mypy.overrides]]
-module = ["kaggle.*", "mlflow.*"]
+module = ["kaggle.*", "mlflow.*", "sklearn.*"]
 ignore_missing_imports = true
 
 # --- Tests -----------------------------------------------------------------
