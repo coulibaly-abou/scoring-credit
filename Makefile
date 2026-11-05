@@ -18,12 +18,12 @@ install: ## Crée l'environnement (Python 3.11 + dépendances verrouillées) et 
 	$(RUN) pre-commit install
 
 lint: ## Ruff + vérification du formatage black
-	$(RUN) ruff check src tests
-	$(RUN) black --check src tests
+	$(RUN) ruff check src tests app
+	$(RUN) black --check src tests app
 
 format: ## Corrige automatiquement lint et formatage
-	$(RUN) ruff check --fix src tests
-	$(RUN) black src tests
+	$(RUN) ruff check --fix src tests app
+	$(RUN) black src tests app
 
 typecheck: ## mypy strict sur le package
 	$(RUN) mypy src
