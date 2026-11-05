@@ -21,7 +21,7 @@ Le projet est construit avec les exigences d'une direction des risques bancaire 
 ## Démo et rapport
 
 - **Rapport complet du projet** : [docs/RAPPORT.md](docs/RAPPORT.md) ([version PDF](docs/RAPPORT_scoring_credit.pdf)).
-- **Application en ligne** : déploiement sur Streamlit Community Cloud (lien ajouté dès la mise en ligne).
+- **Application en ligne** : [scoring-credit-couly.streamlit.app](https://scoring-credit-couly.streamlit.app/) (hébergée sur Streamlit Community Cloud ; si elle est en veille, cliquer sur « Yes, get this app back up » et patienter une minute).
 
 ![Application d'aide à la décision : dossier défavorable, motifs et leviers d'amélioration](docs/img/app_defavorable.png)
 

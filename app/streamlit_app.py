@@ -109,8 +109,14 @@ RISK_SCALE = 0.30  # borne droite de la jauge de risque
 
 CSS = """
 <style>
-  #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] {display: none;}
-  .block-container {padding-top: 2.2rem; padding-bottom: 2rem; max-width: 1180px;}
+  #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
+  [data-testid="stHeader"] {display: none;}
+  .block-container {padding-top: 2.5rem; padding-bottom: 2rem; max-width: 1180px;}
+  /* Sur téléphone, l'avis passe au-dessus du formulaire. */
+  @media (max-width: 640px) {
+    .block-container {padding-top: 1.5rem;}
+    [data-testid="stHorizontalBlock"] {flex-direction: column-reverse;}
+  }
 
   .hero {padding-bottom: 1.2rem; margin-bottom: 1.4rem; border-bottom: 1px solid #e5e7eb;}
   .hero .kicker {font-size: .75rem; font-weight: 600; letter-spacing: .12em;
