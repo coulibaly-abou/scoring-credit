@@ -9,7 +9,10 @@ access_token
 .env
 
 # Artefacts de modèles (régénérables, tracés dans MLflow)
-artifacts/
+artifacts/*
+# Exception : le bundle du champion (62 Ko, coefficients et classes, aucune donnée client)
+# est versionné pour que la démo en ligne fonctionne.
+!artifacts/bundle/
 
 # Rapport HTML Evidently (~5 Mo, régénérable par `make evidently`)
 reports/monitoring/evidently_drift.html

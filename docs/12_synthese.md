@@ -42,13 +42,13 @@ Sous la contrainte des 80 %, le profit est inférieur de 14 % à l'optimum (65 %
 >
 > Le cut-off est optimisé sur le profit : à volume égal, le profit est multiplié par 2,8 par rapport au score de départ. J'ai aussi audité l'équité, ce qui a fait ressortir un vrai sujet sur les moins de 30 ans, que j'ai chiffré et soumis comme arbitrage plutôt que de le cacher.
 >
-> Le tout tourne en API FastAPI sous 200 ms, versionné dans MLflow, avec 133 tests et un plan de monitoring qui distingue recalibrage et refonte.
+> Le tout tourne en API FastAPI sous 200 ms, versionné dans MLflow, avec 155 tests et un plan de monitoring qui distingue recalibrage et refonte.
 
 ## 3. Résumé pour le CV
 
 **Scoring de crédit (PD) de bout en bout** — Python, scikit-learn, optbinning, LightGBM, Optuna, MLflow, FastAPI, Docker
 - Scorecard 18 variables (Gini 0,50) et challenger LightGBM monotone (Gini 0,56) sur 307 k demandes ; profit × 2,8 face au score de référence à volume égal.
-- Validation sans fuite : découpage par personne, out-of-time simulé (validation adversariale), reproductibilité bit à bit, 133 tests (couverture 98 %).
+- Validation sans fuite : découpage par personne, out-of-time simulé (validation adversariale), reproductibilité bit à bit, 155 tests (couverture 98 %).
 - Cut-off optimisé sur le profit, audit d'équité (disparate impact, proxys), motifs de refus RGPD ; API < 200 ms, monitoring PSI et backtesting.
 
 ## 4. Post LinkedIn

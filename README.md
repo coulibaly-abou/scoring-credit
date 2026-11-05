@@ -18,6 +18,13 @@ Le projet est construit avec les exigences d'une direction des risques bancaire 
 
 À volume égal, le champion **multiplie le profit par 2,8** par rapport au legacy et **échange 1 484 défauts contre 470** (swap-set). La calibration est validée : PD moyenne / observé = 1,001, Hosmer-Lemeshow p = 0,07, 10 classes de risque monotones. Le score reste stable sur une population nouvelle (PSI 0,004).
 
+## Démo et rapport
+
+- **Rapport complet du projet** : [docs/RAPPORT.md](docs/RAPPORT.md) ([version PDF](docs/RAPPORT_scoring_credit.pdf)).
+- **Application en ligne** : déploiement sur Streamlit Community Cloud (lien ajouté dès la mise en ligne).
+
+![Application d'aide à la décision : dossier défavorable, motifs et leviers d'amélioration](docs/img/app_defavorable.png)
+
 ## Architecture
 
 ```mermaid
@@ -71,7 +78,7 @@ Prérequis : [uv](https://docs.astral.sh/uv/), git et `make` (sous Windows : Git
 
 ```bash
 make install            # Python 3.11 + versions exactes (uv.lock) + hooks pre-commit
-make ci                 # ruff, black, mypy strict, 133 tests (couverture 98 %)
+make ci                 # ruff, black, mypy strict, 155 tests (couverture 98 %)
 
 uv run kaggle auth login                # OAuth, aucun secret dans le dépôt
 make data               # téléchargement vérifié, Parquet, contrôles, table de modélisation (~4 min)
@@ -100,10 +107,10 @@ curl -X POST http://127.0.0.1:8000/score -H "Content-Type: application/json" -d 
 configs/          hypothèses versionnées et validées (économie, binning, sens métier, motifs, seuils)
 src/scoring/      package : data/, features/, models/, serving/, validation, evaluation,
                   decision, fairness, explain, monitoring, cli
-tests/            133 tests : unitaires, propriétés statistiques, API, bout en bout
+tests/            155 tests : unitaires, propriétés statistiques, API, interface, bout en bout
 docs/             cadrage, une note par phase, fiche modèle, synthèse
 reports/          sorties agrégées versionnées (aucune donnée individuelle)
-app/              démo Streamlit
+app/              démo Streamlit (+ requirements.txt pour l'hébergement)
 data/, artifacts/ non versionnés (licence Kaggle, régénérables)
 ```
 

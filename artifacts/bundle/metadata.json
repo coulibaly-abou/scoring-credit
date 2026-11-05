@@ -1,0 +1,154 @@
+{
+  "model_name": "pd-octroi-champion",
+  "model_version": "pd-octroi-champion-20261026-6c470c93",
+  "created_at": "2026-10-26T16:27:44+00:00",
+  "git_commit": "6c470c93fa41c56c389a0ac1bede9d151cff8da4",
+  "git_dirty": "true",
+  "features": [
+    "EXT_SOURCE_3",
+    "EXT_SOURCE_2",
+    "EXT_SOURCE_1",
+    "INST_DPD_MAX_12M",
+    "APP_GOODS_CREDIT",
+    "OCCUPATION_TYPE",
+    "CC_UTIL_MEAN_12M",
+    "DAYS_EMPLOYED",
+    "PREV_REFUSED_SHARE",
+    "BUR_DEBT_RATIO_ACTIVE",
+    "INST_LATE_SHARE",
+    "APP_ANNUITY_CREDIT",
+    "NAME_INCOME_TYPE",
+    "NAME_EDUCATION_TYPE",
+    "BUR_ACTIVE_SHARE",
+    "PREV_ASKED_GRANTED_RATIO",
+    "PREV_AMT_CREDIT_MEAN",
+    "OWN_CAR_AGE"
+  ],
+  "input_schema": {
+    "EXT_SOURCE_3": "numerical",
+    "EXT_SOURCE_2": "numerical",
+    "EXT_SOURCE_1": "numerical",
+    "INST_DPD_MAX_12M": "numerical",
+    "APP_GOODS_CREDIT": "numerical",
+    "OCCUPATION_TYPE": "categorical",
+    "CC_UTIL_MEAN_12M": "numerical",
+    "DAYS_EMPLOYED": "numerical",
+    "PREV_REFUSED_SHARE": "numerical",
+    "BUR_DEBT_RATIO_ACTIVE": "numerical",
+    "INST_LATE_SHARE": "numerical",
+    "APP_ANNUITY_CREDIT": "numerical",
+    "NAME_INCOME_TYPE": "categorical",
+    "NAME_EDUCATION_TYPE": "categorical",
+    "BUR_ACTIVE_SHARE": "numerical",
+    "PREV_ASKED_GRANTED_RATIO": "numerical",
+    "PREV_AMT_CREDIT_MEAN": "numerical",
+    "OWN_CAR_AGE": "numerical"
+  },
+  "cutoff_scenario": "champion | principal (>= 80 %)",
+  "cutoff_pd": 0.11901452087258987,
+  "manual_review_relative_band": 0.25,
+  "external_score_features": [
+    "EXT_SOURCE_1",
+    "EXT_SOURCE_2",
+    "EXT_SOURCE_3"
+  ],
+  "grade_edges": [
+    520.5,
+    535.5,
+    547.5,
+    554.5,
+    564.5,
+    573.5,
+    579.5,
+    590.5,
+    607.5
+  ],
+  "grade_pd": {
+    "1": 0.011259764045315495,
+    "2": 0.021697413702735282,
+    "3": 0.03360010574923038,
+    "4": 0.04403121084053195,
+    "5": 0.056126051328519014,
+    "6": 0.07596668263005105,
+    "7": 0.09897152880894593,
+    "8": 0.13121417488206857,
+    "9": 0.19073679483736602,
+    "10": 0.3296303614634009
+  },
+  "reason_codes": {
+    "EXT_SOURCE_1": {
+      "code": "R01",
+      "label": "Évaluation de solvabilité externe défavorable (source 1)"
+    },
+    "EXT_SOURCE_2": {
+      "code": "R02",
+      "label": "Évaluation de solvabilité externe défavorable (source 2)"
+    },
+    "EXT_SOURCE_3": {
+      "code": "R03",
+      "label": "Évaluation de solvabilité externe défavorable (source 3)"
+    },
+    "INST_DPD_MAX_12M": {
+      "code": "R10",
+      "label": "Retards de paiement sur vos crédits au cours des 12 derniers mois"
+    },
+    "INST_LATE_SHARE": {
+      "code": "R11",
+      "label": "Part élevée d'échéances payées en retard sur vos crédits précédents"
+    },
+    "CC_UTIL_MEAN_12M": {
+      "code": "R12",
+      "label": "Utilisation élevée de votre crédit renouvelable sur les 12 derniers mois"
+    },
+    "PREV_REFUSED_SHARE": {
+      "code": "R13",
+      "label": "Demandes de crédit précédemment refusées"
+    },
+    "PREV_ASKED_GRANTED_RATIO": {
+      "code": "R14",
+      "label": "Conditions de vos crédits précédents (frais ou assurances financés)"
+    },
+    "PREV_AMT_CREDIT_MEAN": {
+      "code": "R15",
+      "label": "Historique de crédit limité auprès de notre établissement"
+    },
+    "BUR_DEBT_RATIO_ACTIVE": {
+      "code": "R20",
+      "label": "Encours restant élevé sur vos crédits en cours dans d'autres établissements"
+    },
+    "BUR_ACTIVE_SHARE": {
+      "code": "R21",
+      "label": "Nombre élevé de crédits en cours dans d'autres établissements"
+    },
+    "APP_GOODS_CREDIT": {
+      "code": "R30",
+      "label": "Part du crédit finançant des frais ou assurances au-delà du prix du bien"
+    },
+    "APP_ANNUITY_CREDIT": {
+      "code": "R31",
+      "label": "Durée du crédit demandé"
+    },
+    "DAYS_EMPLOYED": {
+      "code": "R40",
+      "label": "Ancienneté dans l'emploi actuel"
+    },
+    "OCCUPATION_TYPE": {
+      "code": "R41",
+      "label": "Catégorie professionnelle"
+    },
+    "NAME_INCOME_TYPE": {
+      "code": "R42",
+      "label": "Nature des revenus"
+    },
+    "NAME_EDUCATION_TYPE": {
+      "code": "R43",
+      "label": "Niveau de formation"
+    },
+    "OWN_CAR_AGE": {
+      "code": "R44",
+      "label": "Ancienneté du véhicule déclaré"
+    }
+  },
+  "test_gini": 0.5048278181096852,
+  "calibration_method": "platt"
+}

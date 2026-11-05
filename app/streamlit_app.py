@@ -8,15 +8,24 @@ production décide. Aucune logique de scoring ici, uniquement de l'affichage.
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
-from scoring.serving.schemas import Education, IncomeType, Occupation
-from scoring.serving.service import DECISION_ACCEPT, DECISION_REVIEW, ScoringService
+ROOT = Path(__file__).resolve().parents[1]
+# Hébergement (Streamlit Community Cloud) : le package n'y est pas installé, on lit src/.
+sys.path.insert(0, str(ROOT / "src"))
 
-BUNDLE = Path(os.environ.get("SCORING_BUNDLE", "artifacts/bundle"))
+from scoring.serving.schemas import Education, IncomeType, Occupation  # noqa: E402
+from scoring.serving.service import (  # noqa: E402
+    DECISION_ACCEPT,
+    DECISION_REVIEW,
+    ScoringService,
+)
+
+BUNDLE = Path(os.environ.get("SCORING_BUNDLE", ROOT / "artifacts" / "bundle"))
 
 # Les modalités du modèle sont en anglais (données sources) : on les traduit à l'écran.
 INCOME_FR = {
