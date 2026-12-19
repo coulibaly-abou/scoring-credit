@@ -1,4 +1,4 @@
-# Dépendances de la démo en ligne (Streamlit Community Cloud, Python 3.11).
+# Dépendances de la démo en ligne (Streamlit Community Cloud ; vérifiées en Python 3.11 et 3.14).
 # Versions alignées sur uv.lock : le modèle sérialisé exige les mêmes bibliothèques.
 streamlit==1.66.1
 pandas==3.1.0
@@ -11,4 +11,6 @@ scikit-learn==1.9.1
 scipy==1.17.1
 statsmodels==0.15.0
 optbinning==1.0.0
+# optbinning dépend d'ortools sans borne haute : ortools 10 a retiré pywraplp et casse l'import.
+ortools==9.15.6755
 joblib==1.6.0
