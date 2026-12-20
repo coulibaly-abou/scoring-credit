@@ -25,7 +25,7 @@ dependencies = [
     "scikit-learn>=1.5",
     "shap>=0.45",
     "statsmodels>=0.14",
-    "streamlit>=1.35",
+    "streamlit>=1.68.0",
     "uvicorn>=0.29",
 ]
 
