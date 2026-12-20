@@ -1752,7 +1752,7 @@ wheels = [
 
 [[package]]
 name = "optbinning"
-version = "1.0.0"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "matplotlib" },
@@ -1763,9 +1763,9 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "scipy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/66/dd/ad280f3647d520520b6950c872edb0820aae1e52d3116281b38433a4487c/optbinning-1.0.0.tar.gz", hash = "sha256:c01576886f7418dd5bbed8cf360150c14b5fafe9c409667f5072758550c62df9", size = 231906, upload-time = "2026-09-12T19:47:40.615Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d6/d7/f12c8fb599adc11ec69276d54a3fc5c141c4268f9be33c4f36b1599d8ce7/optbinning-1.1.0.tar.gz", hash = "sha256:ef8dd55e5f21ee2296e8b287b6b432d65c59631b8835f61edb36dc0a478187a9", size = 254754, upload-time = "2026-11-22T20:29:01.942Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/d4/2ee53719802ad686611c83342d9b0b233043830a44ed1c348bc0b473d101/optbinning-1.0.0-py3-none-any.whl", hash = "sha256:d6fecdf26a92812556ac0739c4df23361a0ee3b0c27a3543997daec842813d1c", size = 234430, upload-time = "2026-09-12T19:47:39.248Z" },
+    { url = "https://files.pythonhosted.org/packages/10/3c/3cd97d3f88d012ce823c389c77bc0fc6c1684b2902ae800a6dbbb8aa122d/optbinning-1.1.0-py3-none-any.whl", hash = "sha256:be45db09c3af16eb1ab7ac2b6bed234bec0dd0c5c8cb6d9911c36c7a984be849", size = 242767, upload-time = "2026-11-22T20:29:00.236Z" },
 ]
 
 [[package]]
@@ -2601,7 +2601,7 @@ requires-dist = [
     { name = "matplotlib", specifier = ">=3.8" },
     { name = "mlflow", specifier = ">=2.16" },
     { name = "numpy", specifier = ">=1.26" },
-    { name = "optbinning", specifier = ">=0.19" },
+    { name = "optbinning", specifier = ">=1.1.0" },
     { name = "optuna", specifier = ">=3.6" },
     { name = "pandas", specifier = ">=2.2" },
     { name = "polars", specifier = ">=1.20" },
