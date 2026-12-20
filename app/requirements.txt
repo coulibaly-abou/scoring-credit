@@ -1,6 +1,6 @@
 # Dépendances de la démo en ligne (Streamlit Community Cloud ; vérifiées en Python 3.11 et 3.14).
 # Versions alignées sur uv.lock : le modèle sérialisé exige les mêmes bibliothèques.
-streamlit==1.66.1
+streamlit==1.68.0
 pandas==3.1.0
 numpy==2.4.6
 polars==2.1.0
