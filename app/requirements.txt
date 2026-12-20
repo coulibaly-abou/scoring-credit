@@ -10,7 +10,7 @@ PyYAML==6.0.3
 scikit-learn==1.9.1
 scipy==1.17.1
 statsmodels==0.15.0
-optbinning==1.0.0
+optbinning==1.1.0
 # optbinning dépend d'ortools sans borne haute : ortools 10 a retiré pywraplp et casse l'import.
 ortools==9.15.6755
 joblib==1.6.0
