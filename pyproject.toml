@@ -34,7 +34,7 @@ scoring = "scoring.cli:main"
 
 [dependency-groups]
 dev = [
-    "black>=24.8",
+    "black>=26.12.0",
     "mypy>=1.11",
     "pre-commit>=3.8",
     "pytest>=8.3",
