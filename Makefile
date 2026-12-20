@@ -99,7 +99,7 @@ notebook: ## Notebook de présentation des résultats (généré et exécuté)
 
 models: select scorecard challenger evaluate decide audit bundle monitor ## Phases 4 à 11
 
-api: ## API de scoring sur http://127.0.0.1:8000/docs
+api: ## API de scoring sur http://127.0.0.1:8000/docs (exige SCORING_API_KEY)
 	$(RUN) uvicorn scoring.serving.api:app --port 8000
 
 app: ## Démo métier Streamlit

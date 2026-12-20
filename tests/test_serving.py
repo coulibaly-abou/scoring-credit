@@ -189,16 +189,70 @@ def test_missing_history_is_scored(service: ScoringService) -> None:
     assert np.isfinite(result["pd"])
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture
 def client(bundle: Path):
+    """Client neuf à chaque test : l'app est globale, son état (limiteur) ne doit pas fuir."""
     from fastapi.testclient import TestClient
 
     import scoring.serving.api as api
 
     with pytest.MonkeyPatch.context() as mp:
         mp.setenv(api.BUNDLE_ENV, str(bundle))
-        with TestClient(api.app) as c:
+        mp.setenv(api.API_KEY_ENV, TEST_API_KEY)
+        with TestClient(api.app, headers={"X-API-Key": TEST_API_KEY}) as c:
             yield c
+
+
+TEST_API_KEY = "cle-de-test-suffisamment-longue"
+
+
+def test_api_requires_valid_key(client) -> None:
+    payload = _app(next(_population(1, 2).iter_rows(named=True)))
+    assert client.get("/health", headers={"X-API-Key": ""}).status_code == 200  # sonde ouverte
+    for headers in ({"X-API-Key": ""}, {"X-API-Key": "mauvaise-cle-de-meme-longueur!!"}):
+        assert client.get("/model", headers=headers).status_code == 401
+        assert client.post("/score", json=payload, headers=headers).status_code == 401
+    detail = client.get("/model", headers={"X-API-Key": "x"}).json()["detail"]
+    assert TEST_API_KEY not in detail
+
+
+def test_api_refuses_to_start_without_strong_key(bundle: Path) -> None:
+    from fastapi.testclient import TestClient
+
+    import scoring.serving.api as api
+
+    for weak in ("", "courte"):
+        with pytest.MonkeyPatch.context() as mp:
+            mp.setenv(api.BUNDLE_ENV, str(bundle))
+            mp.setenv(api.API_KEY_ENV, weak)
+            with pytest.raises(RuntimeError, match=api.API_KEY_ENV), TestClient(api.app):
+                pass
+
+
+def test_rate_limiter_blocks_then_recovers() -> None:
+    from scoring.serving.api import RateLimiter
+
+    now = [1000.0]
+    limiter = RateLimiter(max_requests=2, window_s=60.0, clock=lambda: now[0])
+    assert limiter.allow("a") and limiter.allow("a")
+    assert not limiter.allow("a")
+    assert limiter.allow("b")  # chaque client a son propre compteur
+    now[0] += 61.0
+    assert limiter.allow("a")
+
+
+def test_api_rate_limit_returns_429(bundle: Path) -> None:
+    from fastapi.testclient import TestClient
+
+    import scoring.serving.api as api
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv(api.BUNDLE_ENV, str(bundle))
+        mp.setenv(api.API_KEY_ENV, TEST_API_KEY)
+        mp.setenv(api.RATE_LIMIT_ENV, "3")
+        with TestClient(api.app, headers={"X-API-Key": TEST_API_KEY}) as c:
+            codes = [c.get("/model").status_code for _ in range(4)]
+    assert codes == [200, 200, 200, 429]
 
 
 def test_api_endpoints(client) -> None:

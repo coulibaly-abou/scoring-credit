@@ -85,15 +85,21 @@ make data               # téléchargement vérifié, Parquet, contrôles, table
 make split shift        # découpage par personne, validation adversariale
 make models             # Phases 4 à 11 (~1 h, dont 40 min d'optimisation Optuna)
 
-make api                # http://127.0.0.1:8000/docs
+make api                # http://127.0.0.1:8000/docs (définir SCORING_API_KEY avant, voir ci-dessous)
 make app                # démo métier Streamlit
 make mlflow-ui          # runs, métriques, artefacts, Model Registry
+```
+
+L'API exige une clé (16 caractères minimum) : sans elle, elle refuse de démarrer. Chaque client est limité à 120 requêtes par minute (`SCORING_RATE_LIMIT_PER_MIN`).
+
+```bash
+export SCORING_API_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(32))")
 ```
 
 Exemple d'appel à l'API :
 
 ```bash
-curl -X POST http://127.0.0.1:8000/score -H "Content-Type: application/json" -d '{
+curl -X POST http://127.0.0.1:8000/score -H "X-API-Key: $SCORING_API_KEY" -H "Content-Type: application/json" -d '{
   "application_id": "A-001", "APP_GOODS_CREDIT": 0.9, "APP_ANNUITY_CREDIT": 0.05,
   "NAME_INCOME_TYPE": "Working", "NAME_EDUCATION_TYPE": "Higher education",
   "EXT_SOURCE_2": 0.35, "EXT_SOURCE_3": 0.28, "INST_DPD_MAX_12M": 8

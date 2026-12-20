@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "0 6 * * 1"  # chaque lundi : détecte les failles publiées sans attendre un push
 
 permissions:
   contents: read
@@ -44,3 +46,41 @@ jobs:
       # en local via `make data-validate`.
       - name: Tests unitaires et contrôles qualité
         run: uv run pytest -m "not data"
+
+  securite:
+    name: Failles connues des dépendances
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+
+      - name: Audit du projet (uv.lock)
+        run: |
+          uv export --frozen --no-hashes --all-extras --no-emit-project -o requirements-audit.txt
+          uvx pip-audit -r requirements-audit.txt --no-deps --disable-pip --progress-spinner off
+
+      - name: Audit de la démo en ligne (app/requirements.txt)
+        run: uvx pip-audit -r app/requirements.txt --progress-spinner off
+
+  demo-cloud:
+    # Streamlit Community Cloud installe app/requirements.txt avec uv, en Python 3.14 :
+    # ce job reproduit ces conditions (une dépendance non figée y a déjà cassé la démo).
+    name: Démo Streamlit (conditions du cloud)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.14"
+
+      - name: Installer comme Streamlit Cloud
+        run: |
+          uv venv
+          uv pip install -r app/requirements.txt pytest
+
+      - name: Tests de l'interface
+        run: PYTHONPATH=src .venv/bin/python -m pytest tests/test_streamlit_app.py -o addopts="" -p no:cacheprovider

@@ -1,4 +1,6 @@
 # Image de l'API de scoring. Construction : `make bundle` puis `docker build -t scoring-api .`
+# Lancement : `docker run -p 8000:8000 -e SCORING_API_KEY=<clé de 16+ caractères> scoring-api`
+# (la clé n'est jamais copiée dans l'image ; sans elle, l'API refuse de démarrer).
 # Le bundle (artifacts/bundle) est copié dans l'image : une image = une version de modèle.
 FROM python:3.11-slim AS base
 

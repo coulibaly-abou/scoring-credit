@@ -53,6 +53,12 @@ Le bundle est **enregistré dans le Model Registry MLflow** comme modèle `pyfun
 | `POST /score` | une demande, renvoie `score`, `pd`, `grade`, `grade_pd`, `decision`, `reason_codes`, `model_version` |
 | `POST /score/batch` | jusqu'à 1 000 demandes |
 
+**Accès** :
+- tous les endpoints sauf `/health` exigent l'en-tête `X-API-Key`. La clé est lue dans `SCORING_API_KEY` (16 caractères minimum) et comparée en temps constant ;
+- **sans clé valide, l'API refuse de démarrer** : on ne peut pas la lancer sans protection par oubli ;
+- chaque adresse cliente est limitée à 120 requêtes par minute (`SCORING_RATE_LIMIT_PER_MIN`). Au-delà, l'API renvoie une erreur 429. Le compteur est en mémoire et propre à chaque worker : derrière un répartiteur de charge, il faut le déplacer dans la passerelle ou dans Redis ;
+- les messages d'erreur ne renvoient jamais la clé.
+
 **Validation des entrées (Pydantic, `extra="forbid"`)** :
 - les variables du formulaire sont obligatoires, celles de l'historique facultatives (une absence tombe dans la classe « manquant », dont le risque a été mesuré) ;
 - les bornes rejettent les valeurs impossibles (part > 1, ancienneté positive), les modalités inconnues et les champs non prévus ;
@@ -68,7 +74,8 @@ Un test vérifie que **le schéma de l'API couvre exactement les 18 variables du
 - image `python:3.11-slim` ;
 - dépendances installées depuis `uv.lock` (`--locked --no-dev`) ;
 - bundle copié dans l'image, donc **une image = une version de modèle** ;
-- utilisateur non privilégié, `HEALTHCHECK` sur `/health`, 2 workers uvicorn.
+- utilisateur non privilégié, `HEALTHCHECK` sur `/health`, 2 workers uvicorn ;
+- la clé est passée au lancement (`docker run -e SCORING_API_KEY=...`), jamais écrite dans l'image.
 
 **Limite** : Docker n'est pas installé sur le poste de développement, donc l'image n'a pas été construite localement. La construction est à ajouter à la CI (job `docker build` + test `/health`) dès qu'un runner Docker est disponible.
 
